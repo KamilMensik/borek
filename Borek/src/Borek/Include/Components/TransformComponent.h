@@ -2,11 +2,21 @@
 
 #pragma once
 
+#include "Include/Core.h"
 #include "Include/Engine/Utils/GeometryUtils.h"
 #include <glm/ext/vector_float2.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 
+
 namespace Borek {
+
+enum TransformComponentFlags {
+        TransformComponentFlags_None = 0,
+        TransformComponentFlags_PositionModified = 1,
+        TransformComponentFlags_ScaleModified = 2,
+        TransformComponentFlags_RotationModified = 4,
+        TransformComponentFlags_PivotModified = 8,
+};
 
 inline glm::vec2 pivot_tof(const glm::i16vec2& vec)
 {
@@ -32,6 +42,7 @@ struct TransformComponent {
         glm::vec2 position;
         glm::i16vec2 pivot;
         glm::u16vec2 scale;
+        BitFlags flags;
         float rotation;
 
         TransformComponent(const glm::vec2& pos = glm::vec2(0.0f),

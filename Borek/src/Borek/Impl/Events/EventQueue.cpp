@@ -79,6 +79,10 @@ EventQueue::Handle()
         for (auto [eqm_id, index] : queue) {
                 Event* e = RCAST<Event*>(items[eqm_id].Get(index));
                 e->Notify();
+
+                if (m_Cleared)
+                        return;
+
                 e->~Event();
         }
 
@@ -87,6 +91,31 @@ EventQueue::Handle()
         }
 
         queue.clear();
+}
+
+void
+EventQueue::Clear()
+{
+        for (auto [eqm_id, index] : m_QueueA) {
+                Event* e = RCAST<Event*>(m_ItemsA[eqm_id].Get(index));
+                e->~Event();
+        }
+
+        for (auto [eqm_id, index] : m_QueueB) {
+                Event* e = RCAST<Event*>(m_ItemsB[eqm_id].Get(index));
+                e->~Event();
+        }
+
+        for (EventQueueItem& eqm : m_ItemsA) {
+                eqm.cur = 0;
+        }
+
+        for (EventQueueItem& eqm : m_ItemsB) {
+                eqm.cur = 0;
+        }
+
+        m_QueueA.clear();
+        m_QueueB.clear();
 }
 
 uint32_t EventQueue::s_CurrentEventId = 0;

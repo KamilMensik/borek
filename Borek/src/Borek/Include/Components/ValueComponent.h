@@ -34,7 +34,8 @@ struct AssetValue {
 
 struct Value {
         Symbol name;
-        ValueType_ type;
+        uint16_t type;
+        bool modified = false;
         union {
                 Symbol str;
                 bool boolean;

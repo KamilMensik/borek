@@ -34,6 +34,10 @@ target_link_libraries(BOREK tsl_hat_trie)
 add_subdirectory(im-neo-sequencer)
 target_link_libraries(BOREK im-neo-sequencer)
 
+list(APPEND CMAKE_PREFIX_PATH "./easy_profiler/lib/cmake/easy_profiler")
+find_package(easy_profiler REQUIRED)
+target_link_libraries(BOREK easy_profiler)
+
 # Add ImSearch - Cant bother to fork it.
 add_library(imsearch STATIC "./imsearch/imsearch.cpp")
 target_include_directories(imsearch PRIVATE "./imsearch"
@@ -56,4 +60,5 @@ target_include_directories(BOREK PUBLIC "./spdlog/include"
                                         "./freetype/include",
                                         "./miniaudio",
                                         "./bfe/src",
+                                        "./easy_profiler/include",
                                         "./hat-trie-master/include")

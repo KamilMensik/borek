@@ -88,7 +88,7 @@ static MRB_FUNC(Initialize)
                         mrb_raise(mrb, E_ARGUMENT_ERROR, "argument must be either yaml string or file");
                         return MRB_NIL;
                 }
-        } catch (YAML::Exception e) {
+        } catch (YAML::Exception& e) {
                 mrb_raise(mrb, E_RUNTIME_ERROR, e.msg.c_str());
                 return MRB_NIL;
         }

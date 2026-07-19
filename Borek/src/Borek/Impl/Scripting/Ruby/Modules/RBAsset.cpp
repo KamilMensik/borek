@@ -2,6 +2,7 @@
 
 #include "Include/Debug/Log.h"
 #include "Include/Engine/Assets/Asset.h"
+#include "Include/Engine/Assets/SceneAsset.h"
 #include <cstdint>
 #include <format>
 
@@ -52,9 +53,10 @@ static MRB_FUNC(ToS)
 
 static MRB_FUNC(Create)
 {
-        const char* path = mrb_string_cstr(mrb, MRB_GET_IV(self, "@path"));
+        Asset<SceneAsset> ass(SCAST<uint32_t>(RCAST<uint64_t>(DATA_PTR(self))));
+        
         Scene& scene = *Application::GetScene();
-        Entity e = scene.CreateFromPrefab(path);
+        Entity e = scene.CreateFromPrefab(ass->scene_path);
         Entity root = scene.GetTree().GetRootEntity();
         scene.GetTree().EntityPrependChild(e, root);
 

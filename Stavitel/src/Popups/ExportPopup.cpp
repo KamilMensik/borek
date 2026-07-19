@@ -27,6 +27,8 @@ static void
 copy_project_file(const fs::directory_entry& file, const fs::path& out)
 {
         const fs::path& path = file.path();
+        if (path.filename().string()[0] == '.')
+                return;
 
         switch (HashP(path.extension())) {
         case Hash(".sst"):
@@ -40,6 +42,10 @@ copy_project_file(const fs::directory_entry& file, const fs::path& out)
         case Hash(".wav"):
         case Hash(".flac"):
         case Hash(".tmap"):
+        case Hash(".fnt"):
+        case Hash("yaml"):
+        case Hash("json"):
+        case Hash("txt"):
                 fs::copy_file(path, out / path.filename(), fs::copy_options::overwrite_existing);
                 break;
         default:

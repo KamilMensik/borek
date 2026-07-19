@@ -79,11 +79,28 @@ static MRB_FUNC(OnFinished)
         return MRB_GET_IV(sound, "@on_finished");
 }
 
+static MRB_FUNC(DestroyOnFinish)
+{
+        Entity e(mrb_integer(MRB_GET_IV(self, "@entity_id")));
+
+        return mrb_bool_value(e.GetComponentC<SoundPlayerComponent>().flags & SoundPlayerFlags_DestroyOnFinish);
+}
+
+static MRB_FUNC(SetDestroyOnFinish)
+{
+        Entity e(mrb_integer(MRB_GET_IV(self, "@entity_id")));
+
+        e.GetComponent<SoundPlayerComponent>().flags.SetFlags(SoundPlayerFlags_DestroyOnFinish, true);
+        return MRB_NIL;
+}
+
 NODE_MODULE_METHOD(Play);
 NODE_MODULE_METHOD(SetAsset);
 NODE_MODULE_METHOD(IsPlaying);
 NODE_MODULE_METHOD(Stop);
 NODE_MODULE_METHOD(OnFinished);
+NODE_MODULE_METHOD(DestroyOnFinish);
+NODE_MODULE_METHOD(SetDestroyOnFinish);
 
 void
 RBSound::Init(RubyEngine &engine)
@@ -95,7 +112,10 @@ RBSound::Init(RubyEngine &engine)
                 .define_method("stop", Stop)
                 .define_method("asset=", SetAsset, FuncArgs().Required(1))
                 .define_method("playing?", IsPlaying)
-                .define_method("on_finished", OnFinished);
+                .define_method("on_finished", OnFinished)
+                .define_method("destroy_on_finish", DestroyOnFinish)
+                .define_method("destroy_on_finish=", SetDestroyOnFinish,
+                               FuncArgs().Required(1));
 
         sound_module = vm.define_module("SoundPlayer")
                 .include(RBNode::node_module)
@@ -104,6 +124,9 @@ RBSound::Init(RubyEngine &engine)
                 .define_method("playing?", MIsPlaying)
                 .define_method("asset=", MSetAsset, FuncArgs().Required(1))
                 .define_method("on_finished", MOnFinished)
+                .define_method("destroy_on_finish", MDestroyOnFinish)
+                .define_method("destroy_on_finish=", MSetDestroyOnFinish,
+                               FuncArgs().Required(1))
                 .define_module_method("new", New);
 }
 

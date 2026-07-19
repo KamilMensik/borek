@@ -196,8 +196,8 @@ EntityInitializer::InitializeRubyNode(Entity e)
 
         if (e.HasComponent<RubyScriptComponent>()) {
                 auto& rsc = e.GetComponent<RubyScriptComponent>();
-                rsc.Initialize(e);
-                MRB_SET_IV({rsc.ruby_instance}, "@_node", node);
+                if (rsc.Initialize(e))
+                        MRB_SET_IV({rsc.ruby_instance}, "@_node", node);
         }
 
         if (!ruby_nodes.empty()) {

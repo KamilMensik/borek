@@ -1,5 +1,6 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
+#include "glm/ext/quaternion_geometric.hpp"
 #include <mruby.h>
 #include <mruby/value.h>
 #include <mruby/string.h>
@@ -198,6 +199,42 @@ static MRB_FUNC(Vec2ToS)
         return mrb_str_new_cstr(mrb, str.c_str());
 }
 
+static inline MRB_FUNC(Vec2Clone)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec2);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::vec2_class);
+
+        *MRB_ISTRUCT_VAL(res, glm::vec2) = *data;
+        return res;
+}
+
+static MRB_FUNC(Vec2ForceNormalize)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec2);
+        *data = glm::normalize(*data);
+
+        return self;
+}
+
+static MRB_FUNC(Vec2Normalize)
+{
+        return Vec2ForceNormalize(mrb, Vec2Clone(mrb, self));
+}
+
+static MRB_FUNC(Vec2ForceAbs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec2);
+        *data = glm::abs(*data);
+
+        return self;
+}
+
+static MRB_FUNC(Vec2Abs)
+{
+        return Vec2ForceAbs(mrb, Vec2Clone(mrb, self));
+}
+
 /*
  *      Vec3 class
  */
@@ -223,6 +260,42 @@ static MRB_FUNC(Vec3ToS)
         std::string str = std::format("Vec3[{}, {}, {}]", data->vals.x,
                                       data->vals.y, data->vals.z);
         return mrb_str_new_cstr(mrb, str.c_str());
+}
+
+static inline MRB_FUNC(Vec3Clone)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec3);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::vec3_class);
+
+        *MRB_ISTRUCT_VAL(res, glm::vec3) = *data;
+        return res;
+}
+
+static MRB_FUNC(Vec3ForceNormalize)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec3);
+        *data = glm::normalize(*data);
+
+        return self;
+}
+
+static MRB_FUNC(Vec3Normalize)
+{
+        return Vec3ForceNormalize(mrb, Vec3Clone(mrb, self));
+}
+
+static MRB_FUNC(Vec3ForceAbs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec3);
+        *data = glm::abs(*data);
+
+        return self;
+}
+
+static MRB_FUNC(Vec3Abs)
+{
+        return Vec3ForceAbs(mrb, Vec2Clone(mrb, self));
 }
 
 static MRB_FUNC(Vec4Initialize)
@@ -251,6 +324,42 @@ static MRB_FUNC(Vec4ToS)
         return mrb_str_new_cstr(mrb, str.c_str());
 }
 
+static inline MRB_FUNC(Vec4Clone)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec4);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::vec4_class);
+
+        *MRB_ISTRUCT_VAL(res, glm::vec4) = *data;
+        return res;
+}
+
+static MRB_FUNC(Vec4ForceNormalize)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec4);
+        *data = glm::normalize(*data);
+
+        return self;
+}
+
+static MRB_FUNC(Vec4Normalize)
+{
+        return Vec4ForceNormalize(mrb, Vec4Clone(mrb, self));
+}
+
+static MRB_FUNC(Vec4ForceAbs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec4);
+        *data = glm::abs(*data);
+
+        return self;
+}
+
+static MRB_FUNC(Vec4Abs)
+{
+        return Vec4ForceAbs(mrb, Vec4Clone(mrb, self));
+}
+
 void RBNDatatypes::Init(RubyEngine& engine)
 {
         VM& vm = engine.GetRubyVM();
@@ -265,6 +374,8 @@ void RBNDatatypes::Init(RubyEngine& engine)
                 .define_method("-", NVec2Sub, FuncArgs().Required(1))
                 .define_method("*", NVec2Mul, FuncArgs().Required(1))
                 .define_method("/", NVec2Div, FuncArgs().Required(1))
+                .define_method("normalize", Vec2Normalize)
+                .define_method("abs", Vec2Abs)
                 .define_method("to_s", Vec2ToS);
 
         vec3_class = vm.define_class("NVec3", MRB_TT_ISTRUCT)
@@ -285,6 +396,8 @@ void RBNDatatypes::Init(RubyEngine& engine)
                 .define_method("-", NVec3Sub, FuncArgs().Required(1))
                 .define_method("*", NVec3Mul, FuncArgs().Required(1))
                 .define_method("/", NVec3Div, FuncArgs().Required(1))
+                .define_method("normalize", Vec3Normalize)
+                .define_method("abs", Vec3Abs)
                 .define_method("to_s", Vec3ToS);
 
         vec4_class = vm.define_class("NVec4", MRB_TT_ISTRUCT)
@@ -309,6 +422,8 @@ void RBNDatatypes::Init(RubyEngine& engine)
                 .define_method("-", NVec4Sub, FuncArgs().Required(1))
                 .define_method("*", NVec4Mul, FuncArgs().Required(1))
                 .define_method("/", NVec4Div, FuncArgs().Required(1))
+                .define_method("normalize", Vec4Normalize)
+                .define_method("abs", Vec4Abs)
                 .define_method("to_s", Vec4ToS);
 }
 

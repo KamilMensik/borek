@@ -556,6 +556,37 @@ public:
                                             ZIndexAssigner::GetTop());
                 }
 
+                for (auto& [id, cam] : Query<IDComponent, CameraComponent>()) {
+                        auto tran = Entity(id->ecs_id).GlobalTransform();
+
+                        glm::vec2 size(cam->width, cam->height);
+                        glm::vec2 pos = tran.position - size * 0.5f;
+
+                        std::vector<glm::vec2> points;
+
+                        points.emplace_back(pos.x, pos.y);
+                        points.emplace_back(pos.x + size.x, pos.y);
+                        points.emplace_back(pos.x + size.x, pos.y + 2);
+                        points.emplace_back(pos.x, pos.y + 2);
+
+                        points.emplace_back(pos.x + size.x - 2, pos.y);
+                        points.emplace_back(pos.x + size.x, pos.y);
+                        points.emplace_back(pos.x + size.x , pos.y + size.y);
+                        points.emplace_back(pos.x + size.x - 2, pos.y + size.y);
+
+                        points.emplace_back(pos.x, pos.y + size.y - 2);
+                        points.emplace_back(pos.x + size.x, pos.y + size.y - 2);
+                        points.emplace_back(pos.x + size.x, pos.y + size.y);
+                        points.emplace_back(pos.x, pos.y + size.y);
+
+                        points.emplace_back(pos.x, pos.y);
+                        points.emplace_back(pos.x + 2, pos.y);
+                        points.emplace_back(pos.x + 2, pos.y + size.y);
+                        points.emplace_back(pos.x, pos.y + size.y);
+
+                        Drawing::Quad::Draw(points, Color(255, 0, 0, 60), ZIndexAssigner::GetTop());
+                }
+
                 for (auto& [id, tmap] : Query<IDComponent, TilemapComponent>()) {
                         if (!tmap->tilemap.IsValid())
                                 continue;

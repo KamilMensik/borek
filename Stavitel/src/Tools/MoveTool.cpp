@@ -109,6 +109,7 @@ MoveTool::OnMouseReleased(MouseButton button)
 
         m_State = State::kNothing;
         TransformComponent tc = m_CurrentEntity.Transform();
+        tc.flags.SetFlags(TransformComponentFlags_PositionModified, true);
         m_CurrentEntity.Transform() = m_OldTransform;
         SceneTabBar::SendCommand<ModifyEntityTransformCommand>(m_CurrentEntity, tc);
 

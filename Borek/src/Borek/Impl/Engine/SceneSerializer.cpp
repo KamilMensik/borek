@@ -3,6 +3,7 @@
 #include "Include/Debug/Log.h"
 #include <cstdint>
 #include <fstream>
+#include <iostream>
 #include <string>
 #include <string_view>
 #include <variant>
@@ -330,6 +331,7 @@ serialize_transform(YAML::Emitter& out, Entity e, SceneSerializer& _)
         out << YAML::Key << "Scale" << YAML::Value << t.scale;
         out << YAML::Key << "Rotation" << YAML::Value << t.rotation;
         out << YAML::Key << "Pivot" << YAML::Value << t.pivot;
+        out << YAML::Key << "Flags" << YAML::Value << t.flags.val;
 
         out << YAML::EndMap;
 }
@@ -361,7 +363,9 @@ serialize_script(YAML::Emitter& out, Entity e, SceneSerializer& _)
         auto& scr = e.GetComponent<RubyScriptComponent>();
         out << YAML::Key << "Script" << YAML::BeginMap;
 
-        out << YAML::Key << "ScriptPath" << YAML::Value << scr.script.GetPath();
+        if (scr.script.IsValid()) {
+                out << YAML::Key << "ScriptPath" << YAML::Value << scr.script.GetPath();
+        }
 
         out << YAML::EndMap;
 }
@@ -583,6 +587,7 @@ serialize_values(YAML::Emitter& out, Entity e, SceneSerializer& _)
         for (const Value& val : values) {
                 out << YAML::BeginMap << YAML::Key << "Name";
                 out << YAML::Value << val.name.Str();
+                out << YAML::Key << "Modified" << YAML::Value << val.modified;
                 out << YAML::Key << "Type" << YAML::Value;
 
                 switch (val.type) {
@@ -727,18 +732,26 @@ deserialize_id(YAML::Node& data, Entity e, SceneSerializer& _)
 }
 
 static void
-deserialize_transform(YAML::Node& data, Entity e, SceneSerializer& _)
+deserialize_transform(YAML::Node& data, Entity e, SceneSerializer& ss)
 {
         auto& t = e.GetComponent<TransformComponent>();
         auto tdata = data["Transform"];
-        t.pivot = tdata["Pivot"].as<glm::i16vec2>();
 
-        if (t.position != glm::vec2(0) || t.rotation != 0 || t.scale != glm::u16vec2(64))
-                return;
+        BitFlags flags;
+        if (auto f = tdata["Flags"])
+                flags = f.as<uint32_t>();
 
-        t.position = tdata["Position"].as<glm::vec2>();
-        t.scale = tdata["Scale"].as<glm::u16vec2>();
-        t.rotation = tdata["Rotation"].as<float>();
+        if (flags & TransformComponentFlags_PositionModified)
+                t.position = tdata["Position"].as<glm::vec2>();
+        if (flags & TransformComponentFlags_ScaleModified)
+                t.scale = tdata["Scale"].as<glm::u16vec2>();
+        if (flags & TransformComponentFlags_RotationModified)
+                t.rotation = tdata["Rotation"].as<float>();
+        if (flags & TransformComponentFlags_RotationModified)
+                t.pivot = tdata["Pivot"].as<glm::i16vec2>();
+
+        if (!ss.IsSerializingPrefab())
+                t.flags.val = flags;
 }
 
 static void
@@ -773,13 +786,16 @@ deserialize_camera(YAML::Node& data, Entity e, SceneSerializer& _)
 static void
 deserialize_script(YAML::Node& data, Entity e, SceneSerializer& _)
 {
-        if (auto cam = data["Script"]) {
+        if (auto scr = data["Script"]) {
                 if (!e.HasComponent<RubyScriptComponent>()) {
                         e.AddComponent<RubyScriptComponent>();
                 }
 
+                if (!scr["ScriptPath"])
+                        return;
+
                 auto& t = e.GetComponent<RubyScriptComponent>();
-                t.script = AssetManager::Get<ScriptAsset>(data["Script"]["ScriptPath"].as<std::string>());
+                t.script = AssetManager::Get<ScriptAsset>(scr["ScriptPath"].as<std::string>());
         }
 }
 
@@ -951,27 +967,30 @@ deserialize_values(YAML::Node& data, Entity e, SceneSerializer& ss)
 
                 for (auto val : valsd) {
                         Symbol name = val["Name"].as<std::string_view>();
+                        bool modified = val["Modified"] && val["Modified"].as<bool>();
+
                         if (ss.IsSerializingPrefab() && vals.contains(Value(name, ValueType_Bool))) {
-                                BOREK_LOG_ERROR("Dropped {}", name.Str());
-                                continue;
-                        }
-                        else if (e.HasComponent<PrefabComponent>() && !ss.IsSerializingPrefab() && !vals.contains(Value(name, ValueType_Bool))) {
-                                BOREK_LOG_WARN("Dropped {}", name.Str());
-                                continue;
+                                Value* val = vals.get(Value(name, ValueType_Bool));
+                                if (val->modified)
+                                        continue;
                         }
 
                         switch (Hash(val["Type"].as<std::string>())) {
                         case Hash("Bool"):
-                                vals.Add(name, val["Val"].as<bool>());
+                                vals.Add(name, ValueType_Bool);
+                                vals.Get(name)->boolean = val["Val"].as<bool>();
                                 break;
                         case Hash("String"):
-                                vals.Add(name, val["Val"].as<std::string>());
+                                vals.Add(name, ValueType_String);
+                                vals.Get(name)->str = val["Val"].as<std::string>();
                                 break;
                         case Hash("Number"):
-                                vals.Add(name, val["Val"].as<double>());
+                                vals.Add(name, ValueType_Number);
+                                vals.Get(name)->number = val["Val"].as<double>();
                                 break;
                         case Hash("Int"):
-                                vals.Add(name, val["Val"].as<int64_t>());
+                                vals.Add(name, ValueType_Int);
+                                vals.Get(name)->integer = val["Val"].as<int64_t>();
                                 break;
                         case Hash("Color"):
                                 vals.Add(name, ValueType_Color);
@@ -985,6 +1004,11 @@ deserialize_values(YAML::Node& data, Entity e, SceneSerializer& ss)
                                 vals.Add(name, ValueType_Asset);
                                 vals.Get(name)->asset.path = val["Val"].as<Symbol>();
                                 break;
+                        }
+
+                        if (!ss.IsSerializingPrefab()) {
+                                Value* val = vals.get(Value(name, ValueType_Bool));
+                                val->modified = modified;
                         }
                 }
         }

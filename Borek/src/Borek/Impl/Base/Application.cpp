@@ -14,6 +14,7 @@
 #include <glm/trigonometric.hpp>
 #include <mruby.h>
 #include <mruby/hash.h>
+#include <easy/profiler.h>
 
 #include "Include/Base/Random.h"
 #include "Include/Debug/WithChange.h"
@@ -166,6 +167,8 @@ Application::OnRenderEnd()
 void
 Application::Run()
 {
+        EASY_PROFILER_ENABLE;
+
         LoadProject();
         on_finished_hash = mrb_hash_new(m_RubyEngine->GetRubyVM());
         sender_key = mrb_symbol_value(mrb_intern_cstr(m_RubyEngine->GetRubyVM(),
@@ -180,35 +183,53 @@ Application::Run()
                                 return;
                 }
         }
+
+        profiler::dumpBlocksToFile("test_profile.prof");
 }
 
 void
 Application::GameTick()
 {
+        EASY_FUNCTION(profiler::colors::Magenta);
+
         destroyed_entity_ids.clear();
 
+        EASY_BLOCK("Handle events");
         HandleEvents();
+        EASY_END_BLOCK;
 
         // Handle deltatime
         m_Delta = get_delta(*m_Window);
         if (m_Delta > 0.2f)
                 return;
 
+        EASY_BLOCK("Custom OnUpdate");
         // Custom application OnUpdate call
         OnUpdate(m_Delta);
+        EASY_END_BLOCK;
 
+        EASY_BLOCK("Update layers");
         if (!m_Window->IsMinimized()) {
                 for (auto layer : m_Layers)
                         layer->OnUpdate(m_Delta);
         }
+        EASY_END_BLOCK;
 
         if (IsPlaying()) {
+                EASY_BLOCK("Run entity scripts");
                 RunEntityScripts(m_Delta);
-                RBModules::ChangesExporter::Upload(m_RubyEngine->GetRubyVM());
+                EASY_END_BLOCK;
 
+                EASY_BLOCK("Upload changes");
+                RBModules::ChangesExporter::Upload(m_RubyEngine->GetRubyVM());
+                EASY_END_BLOCK;
+
+                EASY_BLOCK("Handle physics");
                 HandlePhysics();
+                EASY_END_BLOCK;
         }
 
+        EASY_BLOCK("Drawing");
         SetCamera();
 
         // Called before every render
@@ -230,7 +251,9 @@ Application::GameTick()
 
         // Called after renderer end
         OnRenderEnd();
+        EASY_END_BLOCK;
 
+        EASY_BLOCK("ImGui");
         // Prepare ImGui for render
         m_ImGuiLayer->RenderPrepare();
 
@@ -252,6 +275,8 @@ Application::GameTick()
 
         // Draw ImGui
         m_ImGuiLayer->RenderFinish();
+
+        EASY_END_BLOCK;
 
         m_Window->OnUpdate();
 }
@@ -275,6 +300,11 @@ Application::RunEntityScripts(double delta)
 
         for (auto [id, sound] : Query<IDComponent, SoundPlayerComponent>()) {
                 if (sound->Finished()) {
+                        if (sound->flags & SoundPlayerFlags_DestroyOnFinish) {
+                                SendEvent<DestroyEntityEvent>(id->ecs_id);
+                                continue;
+                        }
+
                         mrb_hash_set(m_RubyEngine->GetRubyVM(),
                                      on_finished_hash,
                                      sender_key,
@@ -436,6 +466,9 @@ Application::OnDestroyEntity(DestroyEntityEvent& e)
 bool
 Application::OnChangeScene(ChangeSceneEvent& e)
 {
+        for (auto& [id] : Query<IDComponent>())
+                destroyed_entity_ids.emplace(id->ecs_id);
+
         ChangeScene(e.GetScenePath());
         return true;
 }
@@ -550,6 +583,7 @@ Application::IsPlaying()
 void
 Application::ChangeScene(const std::string& path)
 {
+        s_Instance->HandleEvents();
         auto scene = s_Instance->m_CurrentScene;
         s_Instance->ChangeSceneFunc(path);
 }

@@ -15,10 +15,10 @@ RubyScriptComponent::RubyScriptComponent()
 {
 }
 
-void RubyScriptComponent::Initialize(Entity e)
+bool RubyScriptComponent::Initialize(Entity e)
 {
         if (!script.IsValid())
-                return;
+                return false;
 
         mrb_state* mrb = Application::GetRubyEngine().GetRubyVM();
         mrb_value entity_id = mrb_fixnum_value(e.GetId());
@@ -33,6 +33,7 @@ void RubyScriptComponent::Initialize(Entity e)
                 throw RubyException(":(");
         
         ruby_instance = instance.w;
+        return true;
 }
 
 void RubyScriptComponent::OnUpdate(float delta)

@@ -18,6 +18,7 @@ Value::Value(const Symbol& name, ValueType_ type)
 {
         this->name = name;
         this->type = type;
+        this->modified = false;
 
         switch (type) {
         case ValueType_Number:
@@ -50,6 +51,7 @@ Value::Value(const Value& other)
 {
         name = other.name;
         type = other.type;
+        modified = other.modified;
 
         switch (other.type) {
         case ValueType_String:
@@ -84,6 +86,7 @@ Value::Value(Value&& other)
 {
         name = std::move(other.name);
         type = other.type;
+        modified = other.modified;
 
         switch (other.type) {
         case ValueType_String:

@@ -1,9 +1,7 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include "Include/Debug/Log.h"
-#include "Include/Engine/Assets/Asset.h"
-#include "Include/Engine/Assets/SceneAsset.h"
-#include "Include/Scripting/Ruby/Modules/RBAsset.h"
+#include <string_view>
+
 #include <mruby.h>
 #include <mruby/value.h>
 #include <mruby/string.h>
@@ -18,7 +16,9 @@
 #include "Include/Scripting/Ruby/RubyEngine.h"
 #include "Include/Scripting/Ruby/Modules/RBScene.h"
 #include "Include/Base/Application.h"
-#include <string_view>
+#include "Include/Engine/Assets/Asset.h"
+#include "Include/Engine/Assets/SceneAsset.h"
+#include "Include/Scripting/Ruby/Modules/RBAsset.h"
 
 namespace Borek {
 namespace RBModules {

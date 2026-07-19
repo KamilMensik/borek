@@ -3,6 +3,7 @@
 #include "Include/Base/Input.h"
 #include "Include/Base/TransformCache.h"
 #include "Include/Components/ParticleComponent.h"
+#include "Include/Debug/Log.h"
 #include <cstdint>
 #include <string>
 
@@ -808,7 +809,11 @@ control(const char* label, ValueComponent& vc, Symbol& val_name, Symbol& val_typ
         ImGui::Columns(1);
         separator();
 
+        bool modified = control_modified;
+
         for (auto& val : vc) {
+                control_modified = false;
+
                 ImGui::PushID(val.name.Value());
                 input("val_name", val.name);
                 if (val.name == "")
@@ -859,8 +864,15 @@ control(const char* label, ValueComponent& vc, Symbol& val_name, Symbol& val_typ
                 if (button(ICON_FA_X))
                         vc.Remove(val.name);
                 ImGui::PopID();
+
+                modified |= control_modified;
+                if (control_modified) {
+                        BOREK_ENGINE_INFO("MODIFIED VALUE {}", val.name.Str());
+                        val.modified = true;
+                }
         }
 
+        control_modified = modified;
         return control_end();
 }
 
@@ -915,14 +927,19 @@ void Properties::OnImguiRender()
         DrawComponent<TransformComponent>("Transform", [](Entity e){
                 using cmd = ModifyEntityTransformCommand;
 
-                bool modified = false;
                 auto transform = e.GetComponent<TransformComponent>();
-                modified |= control("Position", transform.position);
-                modified |= control<6>("Scale", transform.scale, 1.0f);
-                modified |= control<6>("Pivot", transform.pivot, 1.0f);
-                modified |= control("Rotation", transform.rotation, true);
+                BitFlags flags;
+                flags.SetFlags(TransformComponentFlags_PositionModified,
+                               control("Position", transform.position));
+                flags.SetFlags(TransformComponentFlags_ScaleModified,
+                               control<6>("Scale", transform.scale, 1.0f));
+                flags.SetFlags(TransformComponentFlags_PivotModified,
+                               control<6>("Pivot", transform.pivot, 1.0f));
+                flags.SetFlags(TransformComponentFlags_RotationModified,
+                               control("Rotation", transform.rotation, true));
 
-                if (modified) {
+                if (flags.val != TransformComponentFlags_None) {
+                        transform.flags = transform.flags | flags;
                         SceneTabBar::SendCommand<cmd>(e, transform);
                         TransformCache::Invalidate(e);
                 }
@@ -1058,6 +1075,7 @@ void Properties::OnImguiRender()
                 modified |= control("Audio", snd.asset);
                 modified |= control("Autoplay", snd.flags, SoundPlayerFlags_Autoplay);
                 modified |= control("OnFinished", *snd.on_finished, e, 0);
+                modified |= control("DestroyOnFinish", snd.flags, SoundPlayerFlags_DestroyOnFinish);
 
                 if (modified)
                         SceneTabBar::SendCommand<cmd>(e, snd);

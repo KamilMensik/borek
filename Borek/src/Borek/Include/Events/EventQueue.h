@@ -60,6 +60,9 @@ public:
         void
         Handle();
 
+        void
+        Clear();
+
 private:
         std::vector<EventQueueItem> m_ItemsA;
         std::vector<EventQueueItem> m_ItemsB;
@@ -68,6 +71,7 @@ private:
         std::vector<std::pair<uint32_t, uint32_t>> m_QueueA;
         std::vector<std::pair<uint32_t, uint32_t>> m_QueueB;
         std::vector<std::pair<uint32_t, uint32_t>>* m_Queue;
+        bool m_Cleared;
 
         static uint32_t s_CurrentEventId;
 

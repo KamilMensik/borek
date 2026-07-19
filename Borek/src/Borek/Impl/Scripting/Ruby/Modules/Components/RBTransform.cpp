@@ -34,7 +34,8 @@ static MRB_FUNC(Initialize)
                    mrb_class_new_instance(mrb, 3, args.data(), RBNDatatypes::vec2_class));
 
         const glm::vec2 scale = scale_tof(tran.scale);
-        args = { self, MRB_NUM(scale.x), MRB_NUM(scale.y) };
+        BOREK_ENGINE_INFO("Creating entity with scale: [{}. {}]", scale.x, scale.y);
+        args = { self, MRB_FLOAT(scale.x), MRB_FLOAT(scale.y) };
         MRB_SET_IV(self, "@scale",
                    mrb_class_new_instance(mrb, 3, args.data(), RBNDatatypes::vec2_class));
 

@@ -11,7 +11,7 @@ namespace Borek {
 struct RubyScriptComponent {
         RubyScriptComponent();
 
-        void Initialize(Entity e);
+        bool Initialize(Entity e);
         void OnUpdate(float delta);
         void OnDestroy();
 

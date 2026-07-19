@@ -190,6 +190,9 @@ Scene::CreateFromPrefab(std::string_view path, Entity parent)
 {
         Entity e = NewEntity().AddComponent<PrefabComponent>();
         auto& prefab = e.GetComponent<PrefabComponent>();
+        if (path.ends_with('f'))
+                path = std::string_view(path.data(), path.size() - 1);
+
         prefab.scene = AssetManager::Get<SceneAsset>(path);
         prefab.Update(e);
 

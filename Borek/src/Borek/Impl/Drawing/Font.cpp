@@ -33,6 +33,12 @@ Font::Draw(const TransformComponent& transform, const Text2DComponent& txt,
 
         for (int i = 0; i < str.size(); i++) {
                 char32_t character = str[i];
+                if (character == '\n') {
+                        y -= txt.size * 0.5f * (fnt.line_height + fnt.ascender_y + fnt.descender_y);
+                        x = 0;
+                        continue;
+                }
+
                 const FontGlyph& glyph = fnt.glyphs.find(character)->second;
                 glm::vec2 plane_bounds_min(glyph.quad_plane_bounds.x, glyph.quad_plane_bounds.w);
                 glm::vec2 plane_bounds_max(glyph.quad_plane_bounds.y, glyph.quad_plane_bounds.z);

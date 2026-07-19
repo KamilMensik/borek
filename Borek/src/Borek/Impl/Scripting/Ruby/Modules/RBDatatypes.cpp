@@ -213,6 +213,18 @@ static MRB_FUNC(Vec2Normalize)
         return res;
 }
 
+static MRB_FUNC(Vec2Abs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec2);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::vec2_class);
+
+        auto res_data = MRB_ISTRUCT_VAL(res, glm::vec2);                      
+        *res_data = glm::abs(*data);
+
+        return res;
+}
+
 static MRB_FUNC(Vec3FromItems)
 {
         mrb_value* values;
@@ -257,6 +269,18 @@ static MRB_FUNC(Vec3Normalize)
 
         auto res_data = MRB_ISTRUCT_VAL(res, glm::vec3);
         *res_data = glm::normalize(*data);
+
+        return res;
+}
+
+static MRB_FUNC(Vec3Abs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec3);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::vec3_class);
+
+        auto res_data = MRB_ISTRUCT_VAL(res, glm::vec3);
+        *res_data = glm::abs(*data);
 
         return res;
 }
@@ -306,6 +330,18 @@ static MRB_FUNC(Vec4Normalize)
 
         auto res_data = MRB_ISTRUCT_VAL(res, glm::vec4);
         *res_data = glm::normalize(*data);
+
+        return res;
+}
+
+static MRB_FUNC(Vec4Abs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::vec4);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::vec4_class);
+
+        auto res_data = MRB_ISTRUCT_VAL(res, glm::vec4);
+        *res_data = glm::abs(*data);
 
         return res;
 }
@@ -479,6 +515,18 @@ static MRB_FUNC(IVec2ToS)
         return mrb_str_new_cstr(mrb, str.c_str());
 }
 
+static MRB_FUNC(IVec2Abs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::ivec2);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::ivec2_class);
+
+        auto res_data = MRB_ISTRUCT_VAL(res, glm::ivec2);
+        *res_data = glm::abs(*data);
+
+        return res;
+}
+
 static MRB_FUNC(IVec3FromItems)
 {
         mrb_value* values;
@@ -513,6 +561,18 @@ static MRB_FUNC(IVec3ToS)
         std::string str = std::format("IVec3[{}, {}, {}]", data->x, data->y,
                                       data->z);
         return mrb_str_new_cstr(mrb, str.c_str());
+}
+
+static MRB_FUNC(IVec3Abs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::ivec3);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::ivec3_class);
+
+        auto res_data = MRB_ISTRUCT_VAL(res, glm::ivec3);
+        *res_data = glm::abs(*data);
+
+        return res;
 }
 
 static MRB_FUNC(IVec4FromItems)
@@ -552,6 +612,18 @@ static MRB_FUNC(IVec4ToS)
         return mrb_str_new_cstr(mrb, str.c_str());
 }
 
+static MRB_FUNC(IVec4Abs)
+{
+        auto* data = MRB_ISTRUCT_VAL(self, glm::ivec4);
+        mrb_value res = mrb_class_new_instance(
+                mrb, 0, nullptr, RBDatatypes::ivec4_class);
+
+        auto res_data = MRB_ISTRUCT_VAL(res, glm::ivec4);
+        *res_data = glm::abs(*data);
+
+        return res;
+}
+
 IVEC_ARITHMETIC_OPERATIONS(IVec2, ivec2)
 IVEC_ARITHMETIC_OPERATIONS(IVec3, ivec3)
 IVEC_ARITHMETIC_OPERATIONS(IVec4, ivec4)
@@ -576,6 +648,7 @@ void RBDatatypes::Init(RubyEngine& engine)
                 .define_method("*", Vec2Mul, FuncArgs().Required(1))
                 .define_method("/", Vec2Div, FuncArgs().Required(1))
                 .define_method("normalize", Vec2Normalize)
+                .define_method("abs", Vec2Abs)
                 .define_method("to_s", Vec2ToS);
 
         vec3_class = vm.define_class("Vec3", MRB_TT_ISTRUCT)
@@ -598,6 +671,7 @@ void RBDatatypes::Init(RubyEngine& engine)
                 .define_method("*", Vec3Mul, FuncArgs().Required(1))
                 .define_method("/", Vec3Div, FuncArgs().Required(1))
                 .define_method("normalize", Vec3Normalize)
+                .define_method("abs", Vec3Abs)
                 .define_method("to_s", Vec3ToS);
 
         vec4_class = vm.define_class("Vec4", MRB_TT_ISTRUCT)
@@ -624,6 +698,7 @@ void RBDatatypes::Init(RubyEngine& engine)
                 .define_method("*", Vec4Mul, FuncArgs().Required(1))
                 .define_method("/", Vec4Div, FuncArgs().Required(1))
                 .define_method("normalize", Vec4Normalize)
+                .define_method("abs", Vec4Abs)
                 .define_method("to_s", Vec4ToS);
 
         ivec_class = vm.define_class("IVec")
@@ -640,6 +715,7 @@ void RBDatatypes::Init(RubyEngine& engine)
                 .define_method("-", IVec2Sub, FuncArgs().Required(1))
                 .define_method("*", IVec2Mul, FuncArgs().Required(1))
                 .define_method("/", IVec2Div, FuncArgs().Required(1))
+                .define_method("abs", IVec2Abs)
                 .define_method("to_s", IVec2ToS);
 
         ivec3_class = vm.define_class("IVec3", MRB_TT_ISTRUCT)
@@ -661,6 +737,7 @@ void RBDatatypes::Init(RubyEngine& engine)
                 .define_method("-", IVec3Sub, FuncArgs().Required(1))
                 .define_method("*", IVec3Mul, FuncArgs().Required(1))
                 .define_method("/", IVec3Div, FuncArgs().Required(1))
+                .define_method("abs", IVec3Abs)
                 .define_method("to_s", IVec3ToS);
 
         ivec4_class = vm.define_class("IVec4", MRB_TT_ISTRUCT)
@@ -686,6 +763,7 @@ void RBDatatypes::Init(RubyEngine& engine)
                 .define_method("-", IVec4Sub, FuncArgs().Required(1))
                 .define_method("*", IVec4Mul, FuncArgs().Required(1))
                 .define_method("/", IVec4Div, FuncArgs().Required(1))
+                .define_method("abs", IVec4Abs)
                 .define_method("to_s", IVec4ToS);
 }
 

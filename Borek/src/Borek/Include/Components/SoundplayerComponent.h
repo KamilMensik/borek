@@ -15,6 +15,7 @@ enum SoundPlayerFlags {
         SoundPlayerFlags_None = 0,
         SoundPlayerFlags_Playing = 1,
         SoundPlayerFlags_Autoplay = 2,
+        SoundPlayerFlags_DestroyOnFinish = 4,
 };
 
 struct SoundPlayerComponent {

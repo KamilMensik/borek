@@ -1,5 +1,6 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
+#include "Include/Base/Application.h"
 #include "Include/Debug/Log.h"
 #include <mruby.h>
 #include <mruby/string.h>
@@ -106,6 +107,11 @@ static MRB_FUNC(Load)
         }
 }
 
+static MRB_FUNC(Root)
+{
+        return { Application::GetScene()->GetTree().GetRootEntity().GetRubyNode() };
+}
+
 
 void Scriptable::Init(RubyEngine& engine)
 {
@@ -115,6 +121,7 @@ void Scriptable::Init(RubyEngine& engine)
                 .define_method("on_update", OnUpdate)
                 .define_method("on_destroy", OnDestroy)
                 .define_method("on_event", OnEvent)
+                .define_method("root", Root)
                 .define_method("asset", Load, FuncArgs().Required(1))
                 .define_class_method("asset", Load, FuncArgs().Required(1))
                 .define_class_method("export", Export, FuncArgs().Required(2));
