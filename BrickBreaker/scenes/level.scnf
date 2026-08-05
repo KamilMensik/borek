@@ -10,6 +10,7 @@ Root:
       Scale: [1, 1]
       Rotation: 0
       Pivot: [0, 0]
+      Flags: 0
   Children:
     - Name: BGM
       Type: SoundPlayer
@@ -21,6 +22,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
         SoundPlayer:
           Flags: 2
           SoundPath: sounds/bgm.snd
@@ -30,10 +32,11 @@ Root:
         ID:
           Value: 17200618730501842385
         Transform:
-          Position: [0, -20]
+          Position: [-0, -18]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Area:
           ColliderType: Rectangle
           CollisionMask: 65535
@@ -50,6 +53,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
       Children:
         - Name: Collider 2
           Type: StaticBody
@@ -57,10 +61,11 @@ Root:
             ID:
               Value: 2032711626037330906
             Transform:
-              Position: [0, 176]
+              Position: [0, 178]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             RigidBody2D:
               ColliderType: Rectangle
               CollisionMask: 65535
@@ -73,10 +78,11 @@ Root:
             ID:
               Value: 7668823871156085620
             Transform:
-              Position: [256, -20]
+              Position: [-8, -18]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             RigidBody2D:
               ColliderType: Rectangle
               CollisionMask: 65535
@@ -89,10 +95,11 @@ Root:
             ID:
               Value: 14514195332025662883
             Transform:
-              Position: [-8, -20]
+              Position: [256, -18]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             RigidBody2D:
               ColliderType: Rectangle
               CollisionMask: 65535
@@ -105,10 +112,11 @@ Root:
         ID:
           Value: 4261088526587625314
         Transform:
-          Position: [128, 86]
+          Position: [128, 88]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Camera:
           IsActive: true
           Width: 256
@@ -119,10 +127,11 @@ Root:
         ID:
           Value: 1429683763860632814
         Transform:
-          Position: [0, -4]
+          Position: [0, -2]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Sprite:
           Color: [131, 139, 216, 255]
           SizeX: 256
@@ -137,6 +146,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
         Tilemap:
           StepX: 16
           StepY: 8
@@ -149,38 +159,41 @@ Root:
         ID:
           Value: 4253998974589052395
         Transform:
-          Position: [96, -4]
+          Position: [96, 8]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Script:
           ScriptPath: scripts/paddle.scr
         Prefab:
-          ScenePath: /home/kamil/bakalarka/borek/BrickBreaker/scenes/paddle.scn
+          ScenePath: scenes/paddle.scn
     - Name: Ball
       Type: DynamicBody
       Components:
         ID:
           Value: 17462312404312378377
         Transform:
-          Position: [120, 35]
+          Position: [124, 50]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Script:
           ScriptPath: scripts/ball.scr
         Prefab:
-          ScenePath: /home/kamil/bakalarka/borek/BrickBreaker/scenes/ball.scn
+          ScenePath: scenes/ball.scn
     - Name: HighScore
       Type: Text
       Components:
         ID:
           Value: 2067894597482879190
         Transform:
-          Position: [174, 168]
+          Position: [172, 170]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Text2D:
           Size: 12
           Value: "HighScore: 122"
@@ -192,10 +205,11 @@ Root:
         ID:
           Value: 14556211116308206830
         Transform:
-          Position: [0, 168]
+          Position: [0, 170]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Text2D:
           Size: 12
           Value: "Score: 0"

@@ -1,6 +1,7 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
 #include "Include/Base/Application.h"
+#include "Include/Engine/Utils/PathHelpers.h"
 #include <filesystem>
 #include <fstream>
 #include <string>
@@ -16,8 +17,8 @@ Project::Serialize(const std::string& path)
 {
         YAML::Emitter out;
         out << YAML::BeginMap;
-        out << YAML::Key << "last_scene_opened_path" << YAML::Value << s_Instance.last_scene_opened_path;
-        out << YAML::Key << "start_scene_path" << YAML::Value << s_Instance.start_scene_path;
+        out << YAML::Key << "last_scene_opened_path" << YAML::Value << Utils::Path::ToRelative(s_Instance.last_scene_opened_path);
+        out << YAML::Key << "start_scene_path" << YAML::Value << Utils::Path::ToRelative(s_Instance.start_scene_path);
         out << YAML::EndMap;
 
         std::ofstream fout(path);
@@ -29,8 +30,8 @@ Project::Deserialize(const std::string& path)
 {
         if (std::filesystem::exists(path)) {
                 YAML::Node data = YAML::LoadFile(path);
-                s_Instance.last_scene_opened_path = data["last_scene_opened_path"].as<std::string>();
-                s_Instance.start_scene_path = data["start_scene_path"].as<std::string>();
+                s_Instance.last_scene_opened_path = Utils::Path::FromRelative(data["last_scene_opened_path"].as<std::string>());
+                s_Instance.start_scene_path = Utils::Path::FromRelative(data["start_scene_path"].as<std::string>());
         }
 }
 

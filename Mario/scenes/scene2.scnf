@@ -10,6 +10,7 @@ Root:
       Scale: [1, 1]
       Rotation: 0
       Pivot: [0, 0]
+      Flags: 0
   Children:
     - Name: Camera
       Type: Camera
@@ -21,8 +22,9 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Prefab:
-          ScenePath: /home/kamil/.Borek/Mario/scenes/prefabs/camera.scn
+          ScenePath: scenes/prefabs/camera.scn
     - Name: Map
       Type: Tilemap
       Components:
@@ -33,6 +35,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
         Tilemap:
           StepX: 16
           StepY: 16
@@ -44,12 +47,13 @@ Root:
         ID:
           Value: 11139615674105023604
         Transform:
-          Position: [-160, 64]
+          Position: [-160, -64]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Script:
           ScriptPath: scripts/test.scr
-        Values: [{Name: test, Type: Number, Val: 32}, {Name: jmebo, Type: Int, Val: 1}, {Name: test2, Type: Int, Val: 3}]
+        Values: [{Name: test, Modified: false, Type: Bool, Val: false}, {Name: jmebo, Modified: false, Type: Int, Val: 1}, {Name: test2, Modified: false, Type: Int, Val: 3}]
         Prefab:
-          ScenePath: /home/kamil/.Borek/Mario/scenes/test.scn
+          ScenePath: scenes/test.scn

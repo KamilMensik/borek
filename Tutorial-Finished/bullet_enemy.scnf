@@ -1,0 +1,56 @@
+Scene: bullet_enemy.scnf
+Root:
+  Name: Bullet
+  Type: Area
+  Components:
+    ID:
+      Value: 9958951507635048198
+    Transform:
+      Position: [0, 0]
+      Scale: [0.25, 0.25]
+      Rotation: 0
+      Pivot: [0, 0]
+      Flags: 2
+    Script:
+      ScriptPath: assets/scripts/bullet.scr
+    Values: [{Name: speed_x, Type: Number, Val: 0}, {Name: speed_y, Type: Number, Val: 0}]
+    Area:
+      ColliderType: Rectangle
+      CollisionMask: 65535
+      SizeX: 16
+      SizeY: 16
+      Rotation: 0
+      OnBodyEntered:
+        TargetPath: .
+        Callback: on_body_entered
+    Tags: [bullet_enemy]
+  Children:
+    - Name: Sound
+      Type: SoundPlayer
+      Components:
+        ID:
+          Value: 10803050331722359297
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        SoundPlayer:
+          Flags: 0
+    - Name: Sprite
+      Type: Sprite
+      Components:
+        ID:
+          Value: 10284086612262024333
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        Sprite:
+          Color: [255, 255, 255, 255]
+          SizeX: 16
+          SizeY: 16
+          AssetPath: assets/textures/bullet_enemy.tex

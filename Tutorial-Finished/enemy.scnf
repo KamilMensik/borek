@@ -1,0 +1,42 @@
+Scene: enemy.scnf
+Root:
+  Name: Enemy
+  Type: DynamicBody
+  Components:
+    ID:
+      Value: 6246435631501439508
+    Transform:
+      Position: [0, 0]
+      Scale: [1, 1]
+      Rotation: 0
+      Pivot: [0, 0]
+      Flags: 0
+    Script:
+      ScriptPath: assets/scripts/enemy.scr
+    Values: [{Name: health, Type: Int, Val: 3}, {Name: dest_x, Type: Number, Val: 0}, {Name: dest_y, Type: Number, Val: 0}, {Name: speed, Type: Number, Val: 120}]
+    RigidBody2D:
+      ColliderType: Rectangle
+      CollisionMask: 65535
+      SizeX: 32
+      SizeY: 32
+      Rotation: 0
+    Tags: [enemy]
+  Children:
+    - Name: Sprite
+      Type: AnimatedSprite
+      Components:
+        ID:
+          Value: 5758204714225411791
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        AnimatedSprite:
+          Color: [255, 255, 255, 255]
+          SizeX: 32
+          SizeY: 32
+          Flags: 8
+          CurrentAnimation: idle
+          AnimPath: assets/animations/enemy.anim

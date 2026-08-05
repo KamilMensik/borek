@@ -1,0 +1,12 @@
+- code: summon
+  x: -240
+  y: 120
+  dest_x: -60
+  dest_y: 0
+- code: wait
+  val: 100
+- code: summon
+  x: 240
+  y: 120
+  dest_x: 60
+  dest_y: 0

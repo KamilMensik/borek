@@ -10,6 +10,7 @@ Root:
       Scale: [1, 1]
       Rotation: 0
       Pivot: [0, 0]
+      Flags: 0
   Children:
     - Name: Camera
       Type: Camera
@@ -21,46 +22,50 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Prefab:
-          ScenePath: /home/kamil/.Borek/Mario/scenes/prefabs/camera.scn
+          ScenePath: scenes/prefabs/camera.scn
     - Name: FlagTop
       Type: Sprite
       Components:
         ID:
           Value: 6497752735242084777
         Transform:
-          Position: [2600, 56]
+          Position: [2600, 88]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
-        Values: [{Name: destination, Type: Asset, Val: scenes/scene2.scn}]
+          Flags: 1
+        Values: [{Name: destination, Modified: true, Type: Asset, Val: scenes/scene2.scn}]
         Prefab:
-          ScenePath: /home/kamil/.Borek/Mario/scenes/prefabs/flag.scn
+          ScenePath: scenes/prefabs/flag.scn
     - Name: Flag
       Type: Tilemap
       Components:
         ID:
           Value: 10723462476017913975
         Transform:
-          Position: [0, 0]
+          Position: [-0, -0]
           Scale: [0.5, 0.5]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 3
         Tilemap:
           StepX: 32
           StepY: 32
           TilemapPath: tilemaps/flag.tmap
-          Tiles: [{Row: -4, Col: 163, Index: 0}, {Row: -3, Col: 163, Index: 0}, {Row: -2, Col: 163, Index: 0}, {Row: -1, Col: 163, Index: 0}, {Row: 0, Col: 163, Index: 0}, {Row: 1, Col: 163, Index: 0}, {Row: 2, Col: 163, Index: 0}, {Row: 3, Col: 163, Index: 0}, {Row: 4, Col: 163, Index: 1}]
+          Tiles: [{Row: -4, Col: 163, Index: 0}, {Row: -3, Col: 163, Index: 0}, {Row: -2, Col: 163, Index: 0}, {Row: -1, Col: 163, Index: 0}, {Row: 0, Col: 163, Index: 0}, {Row: 1, Col: 163, Index: 0}, {Row: 2, Col: 163, Index: 0}, {Row: 3, Col: 163, Index: 0}, {Row: 4, Col: 163, Index: 0}, {Row: 5, Col: 163, Index: 0}, {Row: 6, Col: 163, Index: 1}]
     - Name: Castle
       Type: Sprite
       Components:
         ID:
           Value: 13728908053579507093
         Transform:
-          Position: [2656, -64]
+          Position: [2688, -64]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Sprite:
           Color: [255, 255, 255, 255]
           SizeX: 128
@@ -76,6 +81,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
         Tilemap:
           StepX: 16
           StepY: 16
@@ -92,6 +98,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
       Children:
         - Name: coin
           Type: Area
@@ -99,180 +106,195 @@ Root:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [272, 16]
+              Position: [2480, 96]
               Scale: [1, 1]
-              Rotation: -0
+              Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 1
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [240, 16]
+              Position: [1056, 64]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 2
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [488, -24]
+              Position: [1888, 48]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 4
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [680, 8]
+              Position: [1504, 80]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 8
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [920, 64]
+              Position: [1488, 80]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 5
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [784, 16]
+              Position: [960, -32]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 9
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [1048, 64]
+              Position: [944, -16]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 7
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [880, 64]
+              Position: [928, -32]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 3
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [584, -8]
+              Position: [832, 64]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 6
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [840, 64]
+              Position: [672, 16]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 10
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [936, -32]
+              Position: [576, -0]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 11
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [944, -24]
+              Position: [480, -16]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 12
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [952, -32]
+              Position: [288, 0]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 13
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [928, -40]
+              Position: [256, -0]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
         - Name: coin 14
           Type: Area
           Components:
             ID:
               Value: 14281280242460908577
             Transform:
-              Position: [960, -40]
+              Position: [224, 0]
               Scale: [1, 1]
               Rotation: 0
               Pivot: [0, 0]
+              Flags: 1
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/coin.scn
+              ScenePath: scenes/coin.scn
     - Name: Enemies
       Type: Node
       Components:
@@ -283,98 +305,9 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 0
       Children:
         - Name: goomba
-          Type: DynamicBody
-          Components:
-            ID:
-              Value: 3353044009475321545
-            Transform:
-              Position: [288, -64]
-              Scale: [1, 1]
-              Rotation: -0
-              Pivot: [8, 8]
-            Script:
-              ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
-            Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 7
-          Type: DynamicBody
-          Components:
-            ID:
-              Value: 3353044009475321545
-            Transform:
-              Position: [2304, -64]
-              Scale: [1, 1]
-              Rotation: 0
-              Pivot: [8, 8]
-            Script:
-              ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
-            Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 5
-          Type: DynamicBody
-          Components:
-            ID:
-              Value: 3353044009475321545
-            Transform:
-              Position: [1520, 64]
-              Scale: [1, 1]
-              Rotation: 0
-              Pivot: [8, 8]
-            Script:
-              ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
-            Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 1
-          Type: DynamicBody
-          Components:
-            ID:
-              Value: 3353044009475321545
-            Transform:
-              Position: [240, -64]
-              Scale: [1, 1]
-              Rotation: -0
-              Pivot: [8, 8]
-            Script:
-              ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
-            Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 2
-          Type: DynamicBody
-          Components:
-            ID:
-              Value: 3353044009475321545
-            Transform:
-              Position: [560, -64]
-              Scale: [1, 1]
-              Rotation: 0
-              Pivot: [8, 8]
-            Script:
-              ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
-            Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 3
-          Type: DynamicBody
-          Components:
-            ID:
-              Value: 3353044009475321545
-            Transform:
-              Position: [176, -64]
-              Scale: [1, 1]
-              Rotation: 0
-              Pivot: [8, 8]
-            Script:
-              ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
-            Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 4
           Type: DynamicBody
           Components:
             ID:
@@ -383,13 +316,62 @@ Root:
               Position: [656, -64]
               Scale: [1, 1]
               Rotation: 0
-              Pivot: [8, 8]
+              Pivot: [0, 0]
+              Flags: 1
             Script:
               ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
-        - Name: goomba 6
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 7
+          Type: DynamicBody
+          Components:
+            ID:
+              Value: 3353044009475321545
+            Transform:
+              Position: [2336, -32]
+              Scale: [1, 1]
+              Rotation: 0
+              Pivot: [0, 0]
+              Flags: 1
+            Script:
+              ScriptPath: scripts/enemy.scr
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
+            Prefab:
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 5
+          Type: DynamicBody
+          Components:
+            ID:
+              Value: 3353044009475321545
+            Transform:
+              Position: [624, 80]
+              Scale: [1, 1]
+              Rotation: 0
+              Pivot: [0, 0]
+              Flags: 1
+            Script:
+              ScriptPath: scripts/enemy.scr
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
+            Prefab:
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 1
+          Type: DynamicBody
+          Components:
+            ID:
+              Value: 3353044009475321545
+            Transform:
+              Position: [1600, 0]
+              Scale: [1, 1]
+              Rotation: 0
+              Pivot: [0, 0]
+              Flags: 1
+            Script:
+              ScriptPath: scripts/enemy.scr
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
+            Prefab:
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 2
           Type: DynamicBody
           Components:
             ID:
@@ -398,39 +380,90 @@ Root:
               Position: [944, 48]
               Scale: [1, 1]
               Rotation: 0
-              Pivot: [8, 8]
+              Pivot: [0, 0]
+              Flags: 1
             Script:
               ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 3
+          Type: DynamicBody
+          Components:
+            ID:
+              Value: 3353044009475321545
+            Transform:
+              Position: [496, -32]
+              Scale: [1, 1]
+              Rotation: 0
+              Pivot: [0, 0]
+              Flags: 1
+            Script:
+              ScriptPath: scripts/enemy.scr
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
+            Prefab:
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 4
+          Type: DynamicBody
+          Components:
+            ID:
+              Value: 3353044009475321545
+            Transform:
+              Position: [96, -64]
+              Scale: [1, 1]
+              Rotation: 0
+              Pivot: [0, 0]
+              Flags: 1
+            Script:
+              ScriptPath: scripts/enemy.scr
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
+            Prefab:
+              ScenePath: scenes/goomba.scn
+        - Name: goomba 6
+          Type: DynamicBody
+          Components:
+            ID:
+              Value: 3353044009475321545
+            Transform:
+              Position: [192, -64]
+              Scale: [1, 1]
+              Rotation: 0
+              Pivot: [0, 0]
+              Flags: 1
+            Script:
+              ScriptPath: scripts/enemy.scr
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
+            Prefab:
+              ScenePath: scenes/goomba.scn
         - Name: goomba 8
           Type: DynamicBody
           Components:
             ID:
               Value: 3353044009475321545
             Transform:
-              Position: [1776, -64]
+              Position: [320, -64]
               Scale: [1, 1]
               Rotation: 0
-              Pivot: [8, 8]
+              Pivot: [0, 0]
+              Flags: 1
             Script:
               ScriptPath: scripts/enemy.scr
-            Values: [{Name: alive, Type: Bool, Val: true}]
+            Values: [{Name: alive, Modified: false, Type: Bool, Val: true}]
             Prefab:
-              ScenePath: /home/kamil/.Borek/Mario/scenes/goomba.scn
+              ScenePath: scenes/goomba.scn
     - Name: Player
       Type: DynamicBody
       Components:
         ID:
           Value: 11139615674105023604
         Transform:
-          Position: [-160, -63.999004]
+          Position: [2560, -16]
           Scale: [1, 1]
-          Rotation: -0
+          Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Script:
           ScriptPath: scripts/test.scr
-        Values: [{Name: test, Type: Bool, Val: true}]
+        Values: [{Name: test, Modified: false, Type: Bool, Val: true}]
         Prefab:
           ScenePath: scenes/test.scn

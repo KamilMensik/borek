@@ -10,7 +10,8 @@ Root:
       Scale: [1, 1]
       Rotation: 0
       Pivot: [0, 0]
-    Values: [{Name: destination, Type: Asset, Val: ""}]
+      Flags: 0
+    Values: [{Name: destination, Modified: false, Type: Asset, Val: ""}]
     Sprite:
       Color: [255, 255, 255, 255]
       SizeX: 16
@@ -23,10 +24,11 @@ Root:
         ID:
           Value: 18208942360655117687
         Transform:
-          Position: [14, -520]
+          Position: [16, -400]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Area:
           ColliderType: Rectangle
           CollisionMask: 65535

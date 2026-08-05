@@ -1,0 +1,16 @@
+Scene: spawner.scnf
+Root:
+  Name: Spawner
+  Type: Node
+  Components:
+    ID:
+      Value: 13938021975190786290
+    Transform:
+      Position: [0, 0]
+      Scale: [1, 1]
+      Rotation: 0
+      Pivot: [0, 0]
+      Flags: 0
+    Script:
+      ScriptPath: assets/scripts/spawner.scr
+    Values: [{Name: level_path, Type: String, Val: ""}]

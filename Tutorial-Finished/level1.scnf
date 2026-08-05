@@ -1,0 +1,146 @@
+Scene: level1.scnf
+Root:
+  Name: Player
+  Type: Node
+  Components:
+    ID:
+      Value: 11898614743496722257
+    Transform:
+      Position: [0, 0]
+      Scale: [1, 1]
+      Rotation: 0
+      Pivot: [0, 0]
+      Flags: 0
+  Children:
+    - Name: Collider
+      Type: StaticBody
+      Components:
+        ID:
+          Value: 2632211485099489939
+        Transform:
+          Position: [-248, -136]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 1
+        RigidBody2D:
+          ColliderType: Rectangle
+          CollisionMask: 65535
+          SizeX: 8
+          SizeY: 270
+          Rotation: 0
+    - Name: Background
+      Type: Sprite
+      Components:
+        ID:
+          Value: 1051040169994921720
+        Transform:
+          Position: [-240, -135]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 1
+        Sprite:
+          Color: [255, 255, 255, 255]
+          SizeX: 480
+          SizeY: 960
+          AssetPath: assets/textures/background.tex
+    - Name: Enemies
+      Type: Node
+      Components:
+        ID:
+          Value: 12687403725317012767
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+    - Name: Bullets
+      Type: Node
+      Components:
+        ID:
+          Value: 12057661146412918664
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+    - Name: BGM
+      Type: SoundPlayer
+      Components:
+        ID:
+          Value: 9656481557301808046
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        SoundPlayer:
+          Flags: 2
+          SoundPath: assets/sounds/bgm.snd
+    - Name: Camera
+      Type: Camera
+      Components:
+        ID:
+          Value: 13076649645958031877
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        Camera:
+          IsActive: true
+          Width: 480
+          Height: 270
+    - Name: player
+      Type: DynamicBody
+      Components:
+        ID:
+          Value: 6697790728726859924
+        Transform:
+          Position: [0, -137]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 1
+        Script:
+          ScriptPath: assets/scripts/player.scr
+        Values: [{Name: score, Modified: false, Type: Int, Val: 0}, {Name: health, Modified: false, Type: Int, Val: 3}]
+        Prefab:
+          ScenePath: /home/kamil/bakalarka/game/player.scn
+    - Name: spawner
+      Type: Node
+      Components:
+        ID:
+          Value: 13938021975190786290
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        Script:
+          ScriptPath: assets/scripts/spawner.scr
+        Values: [{Name: level_path, Modified: true, Type: String, Val: assets/resources/level1.yaml}]
+        Prefab:
+          ScenePath: spawner.scn
+    - Name: ScoreText
+      Type: Text
+      Components:
+        ID:
+          Value: 18171407478540471373
+        Transform:
+          Position: [-235, 116]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 1
+        Text2D:
+          Size: 12
+          Value: "Score: 12"
+          Color: [255, 255, 255, 255]
+          FontPath: assets/fonts/Segoe UI Bold.fnt

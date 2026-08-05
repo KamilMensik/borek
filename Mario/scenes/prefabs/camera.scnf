@@ -8,8 +8,9 @@ Root:
     Transform:
       Position: [0, 0]
       Scale: [1, 1]
-      Rotation: -0
+      Rotation: 0
       Pivot: [0, 0]
+      Flags: 0
     Camera:
       IsActive: true
       Width: 256
@@ -25,6 +26,7 @@ Root:
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Sprite:
           Color: [92, 148, 252, 255]
           SizeX: 256
@@ -35,10 +37,11 @@ Root:
         ID:
           Value: 9399061191509610273
         Transform:
-          Position: [-112, 96]
+          Position: [-128, 104]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]
+          Flags: 1
         Text2D:
           Size: 12
           Value: "Coins: 0"

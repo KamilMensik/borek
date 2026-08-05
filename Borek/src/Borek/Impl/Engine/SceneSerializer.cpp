@@ -1,6 +1,7 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
 #include "Include/Debug/Log.h"
+#include "Include/Engine/Utils/PathHelpers.h"
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -495,7 +496,7 @@ serialize_prefab(YAML::Emitter& out, Entity e, SceneSerializer& _)
 
         if (pf.scene.IsValid()) {
                 out << YAML::Key << "ScenePath" <<
-                        YAML::Value << pf.scene.GetPath();
+                        YAML::Value << Utils::Path::ToRelative(pf.scene.GetPath());
         }
 
         out << YAML::EndMap;

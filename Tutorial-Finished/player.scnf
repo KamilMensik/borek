@@ -1,0 +1,42 @@
+Scene: player.scnf
+Root:
+  Name: Player
+  Type: DynamicBody
+  Components:
+    ID:
+      Value: 6697790728726859924
+    Transform:
+      Position: [0, 0]
+      Scale: [1, 1]
+      Rotation: 0
+      Pivot: [0, 0]
+      Flags: 0
+    Script:
+      ScriptPath: assets/scripts/player.scr
+    Values: [{Name: score, Modified: false, Type: Int, Val: 0}, {Name: health, Modified: true, Type: Int, Val: 3}]
+    RigidBody2D:
+      ColliderType: Rectangle
+      CollisionMask: 65535
+      SizeX: 32
+      SizeY: 48
+      Rotation: 0
+    Tags: [player]
+  Children:
+    - Name: Sprite
+      Type: AnimatedSprite
+      Components:
+        ID:
+          Value: 7857956149662308364
+        Transform:
+          Position: [0, 0]
+          Scale: [1, 1]
+          Rotation: 0
+          Pivot: [0, 0]
+          Flags: 0
+        AnimatedSprite:
+          Color: [255, 255, 255, 255]
+          SizeX: 32
+          SizeY: 48
+          Flags: 8
+          CurrentAnimation: idle
+          AnimPath: assets/animations/player.anim
