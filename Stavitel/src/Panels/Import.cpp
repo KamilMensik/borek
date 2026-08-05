@@ -273,7 +273,7 @@ Import::SpriteSheetImport()
 
         const uint32_t rows = ssa.GetRows();
         const uint32_t cols = ssa.GetCols();
-        if (ImGui::BeginListBox("##ssa", ImVec2(300, 300)))
+        if (ImGui::BeginChild("##ssa", ImVec2(ImGui::GetContentRegionAvail().x, ImGui::GetContentRegionAvail().y - 30), ImGuiChildFlags_AutoResizeX, ImGuiWindowFlags_HorizontalScrollbar))
         {
                 for (uint32_t row = 0; row < rows; row++) {
                         for (uint32_t col = 0; col < cols; col++) {
@@ -286,7 +286,7 @@ Import::SpriteSheetImport()
                         }
                 }
 
-                ImGui::EndListBox();
+                ImGui::EndChild();
         }
 
         if (modified) {

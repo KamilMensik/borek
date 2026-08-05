@@ -84,7 +84,7 @@ bool TilemapAssetFormPopup::Tick()
         if (m_SpriteSheet.IsValid()) {
                 const uint32_t rows = m_SpriteSheet->GetRows();
                 const uint32_t cols = m_SpriteSheet->GetCols();
-                if (ImGui::BeginListBox("##ssa", ImVec2(300, 300)))
+                if (ImGui::BeginChild("##ssa", ImVec2(ImGui::GetContentRegionAvail().x, ImGui::GetContentRegionAvail().y - 40), ImGuiChildFlags_AutoResizeX, ImGuiWindowFlags_HorizontalScrollbar))
                 {
                         std::vector<std::string> rc(rows * cols);
                         for (int row = rows - 1; row >= 0; row--) {
@@ -109,7 +109,7 @@ bool TilemapAssetFormPopup::Tick()
                                 }
                         }
 
-                        ImGui::EndListBox();
+                        ImGui::EndChild();
                 }
         }
 

@@ -44,7 +44,6 @@ class Ball < Borek::Scriptable
     obj = col.obj
     if obj.tags.include? :bricks
       tile = col.data
-      puts tile
       obj[tile.x, tile.y] = nil
       @score += 1
 

@@ -457,7 +457,7 @@ Root:
         ID:
           Value: 11139615674105023604
         Transform:
-          Position: [2560, -16]
+          Position: [-144, -48]
           Scale: [1, 1]
           Rotation: 0
           Pivot: [0, 0]

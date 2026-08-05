@@ -111,7 +111,7 @@ Root:
           ScriptPath: assets/scripts/player.scr
         Values: [{Name: score, Modified: false, Type: Int, Val: 0}, {Name: health, Modified: false, Type: Int, Val: 3}]
         Prefab:
-          ScenePath: /home/kamil/bakalarka/game/player.scn
+          ScenePath: player.scn
     - Name: spawner
       Type: Node
       Components:
