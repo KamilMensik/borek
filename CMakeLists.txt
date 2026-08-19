@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 project(BOREK_ENGINE)
-set(CMAKE_CXX_STANDARD 26)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
@@ -16,14 +16,14 @@ endif()
 
 if(CMAKE_HOST_SYSTEM MATCHES Linux)
    message(STATUS "Build host runs Linux")
-   set(CMAKE_C_FLAGS "-g -Wall -fPIC -O3 -flto -msse4.1")
-   set(CMAKE_CXX_FLAGS "-g -Wall -fPIC -O3 -flto -msse4.1")
+   set(CMAKE_C_FLAGS "-g -Wall -fPIC -O3 -msse4.1")
+   set(CMAKE_CXX_FLAGS "-g -Wall -fPIC -O3 -msse4.1")
 endif()
 
 add_compile_definitions(GLM_ENABLE_EXPERIMENTAL)
 
-add_subdirectory(ECS)
-add_subdirectory(MRBCPP)
-add_subdirectory(Borek)
 add_subdirectory(Sandbox)
 add_subdirectory(Stavitel)
+add_subdirectory(Borek)
+add_subdirectory(MRBCPP)
+add_subdirectory(ECS)

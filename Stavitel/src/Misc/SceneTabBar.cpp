@@ -127,11 +127,11 @@ void
 SceneTabBar::RemoveScene(Ref<Scene> scene)
 {
         const bool is_selected = s_CurrentScene == s_OpenedScenesByName.find(scene->GetPath())->second;
-        auto it = std::ranges::remove(s_OpenedScenes, {scene});
-        if (it.size() == 0)
+        auto it = std::find(s_OpenedScenes.begin(), s_OpenedScenes.end(), SceneData(scene));
+        if (it == s_OpenedScenes.end())
                 return;
 
-        s_OpenedScenes.pop_back();
+        s_OpenedScenes.erase(it);
         s_OpenedScenesByName.erase(scene->GetPath());
 
         if (s_OpenedScenes.empty()) {
