@@ -81,9 +81,6 @@ target_link_libraries(BOREK spdlog)
 add_subdirectory(freetype)
 target_link_libraries(BOREK freetype)
 
-include("${CMAKE_CURRENT_SOURCE_DIR}/msdf-atlas-gen/cmake/version.cmake")
-include("${CMAKE_CURRENT_SOURCE_DIR}/msdf-atlas-gen/msdfgen/cmake/version.cmake")
-
 file(GLOB MSDF_ATLAS_SOURCES CONFIGURE_DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/msdf-atlas-gen/msdf-atlas-gen/*.cpp")
 list(REMOVE_ITEM MSDF_ATLAS_SOURCES
@@ -103,16 +100,6 @@ target_include_directories(msdf-atlas-gen PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/msdf-atlas-gen/msdfgen"
         "${CMAKE_CURRENT_SOURCE_DIR}/msdf-atlas-gen/artery-font-format")
 target_compile_definitions(msdf-atlas-gen PUBLIC
-        MSDF_ATLAS_VERSION=${MSDF_ATLAS_VERSION}
-        MSDF_ATLAS_VERSION_MAJOR=${MSDF_ATLAS_VERSION_MAJOR}
-        MSDF_ATLAS_VERSION_MINOR=${MSDF_ATLAS_VERSION_MINOR}
-        MSDF_ATLAS_VERSION_REVISION=${MSDF_ATLAS_VERSION_REVISION}
-        MSDF_ATLAS_COPYRIGHT_YEAR=${MSDF_ATLAS_COPYRIGHT_YEAR}
-        MSDFGEN_VERSION=${MSDFGEN_VERSION}
-        MSDFGEN_VERSION_MAJOR=${MSDFGEN_VERSION_MAJOR}
-        MSDFGEN_VERSION_MINOR=${MSDFGEN_VERSION_MINOR}
-        MSDFGEN_VERSION_REVISION=${MSDFGEN_VERSION_REVISION}
-        MSDFGEN_COPYRIGHT_YEAR=${MSDFGEN_COPYRIGHT_YEAR}
         MSDF_ATLAS_PUBLIC=
         MSDFGEN_PUBLIC=
         MSDFGEN_EXT_PUBLIC=
