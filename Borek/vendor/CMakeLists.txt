@@ -1,3 +1,26 @@
+if (UNIX AND NOT APPLE)
+        find_program(WAYLAND_SCANNER_EXECUTABLE NAMES wayland-scanner)
+
+        find_package(PkgConfig QUIET)
+        if (PkgConfig_FOUND)
+                pkg_check_modules(BOREK_WAYLAND QUIET
+                        "wayland-client>=0.2.7"
+                        "wayland-cursor>=0.2.7"
+                        "wayland-egl>=0.2.7"
+                        "xkbcommon>=0.5.0")
+        endif()
+
+        if (WAYLAND_SCANNER_EXECUTABLE AND BOREK_WAYLAND_FOUND)
+                set(GLFW_BUILD_WAYLAND ON CACHE BOOL "Build support for Wayland")
+        else()
+                if (GLFW_BUILD_WAYLAND)
+                        message(STATUS
+                                "Disabling GLFW Wayland support: wayland-scanner or Wayland development files not found")
+                endif()
+                set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "Build support for Wayland" FORCE)
+        endif()
+endif()
+
 add_subdirectory(glfw)
 target_link_libraries(BOREK glfw)
 
