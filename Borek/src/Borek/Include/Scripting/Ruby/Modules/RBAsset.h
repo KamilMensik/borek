@@ -3,7 +3,7 @@
 #pragma once
 
 #include "Include/Scripting/Ruby/Modules/RBModule.h"
-#include "mrbcpp.h"
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #define IS_ASSET_TYPE(_val, _cls)                                  \
         (MRB_INSTANCE_TT(RCAST<RClass*>(_val.w)->c) == MRB_TT_DATA && \

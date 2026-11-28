@@ -1,7 +1,4 @@
 mkdir build
-cd Borek/vendor/mruby &&
-./minirake &&
-cd ../../.. &&
 cd build &&
 cmake ./.. &&
 make -j$(nproc --all) &&

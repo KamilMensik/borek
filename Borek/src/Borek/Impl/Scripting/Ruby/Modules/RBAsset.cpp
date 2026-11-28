@@ -1,20 +1,16 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include "Include/Debug/Log.h"
-#include "Include/Engine/Assets/Asset.h"
-#include "Include/Engine/Assets/SceneAsset.h"
 #include <cstdint>
-#include <format>
 
-#include <mrbcpp.h>
-#include <mruby/string.h>
-#include <mruby/hash.h>
-#include <mruby/data.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Core.h"
 #include "Include/Scripting/Ruby/Modules/RBAsset.h"
 #include "Include/Base/Application.h"
 #include "Include/Engine/EntityInitializer.h"
+#include "Include/Engine/Assets/Asset.h"
+#include "Include/Engine/Assets/SceneAsset.h"
 
 namespace Borek {
 namespace RBModules {

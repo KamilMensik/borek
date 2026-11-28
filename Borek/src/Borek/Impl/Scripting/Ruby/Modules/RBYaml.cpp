@@ -5,17 +5,8 @@
 #include <cmath>
 #include <sstream>
 
-#include <mrbcpp.h>
-#include <mruby/istruct.h>
-#include <mruby/data.h>
-#include <mruby/proc.h>
-#include <mruby/string.h>
-#include <mruby/boxing_word.h>
-#include <mruby/class.h>
-#include <mruby/array.h>
-#include <mruby/hash.h>
-#include <mruby/value.h>
-#include <mruby/numeric.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include <yaml-cpp/yaml.h>
 #include <yaml-cpp/node/node.h>
@@ -51,7 +42,6 @@ flo_to_s(mrb_state *mrb, mrb_value flt)
                 str = mrb_float_to_str(mrb, flt, NULL);
         }
 
-        RSTR_SET_ASCII_FLAG(mrb_str_ptr(str));
         return str;
 }
 

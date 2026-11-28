@@ -2,14 +2,9 @@
 
 #include "Include/Scripting/Ruby/Modules/RBChangesExporter.h"
 #include "Include/Scripting/Ruby/Modules/RBNDatatypes.h"
-#include <mruby.h>
-#include <mruby/value.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/data.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Components/AnimatedSpriteComponent.h"
 #include "Include/Base/Entity.h"

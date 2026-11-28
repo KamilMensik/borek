@@ -2,8 +2,7 @@
 
 #include <cstdint>
 
-#include <mruby.h>
-#include <mruby/hash.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Base/Application.h"
 #include "Include/Engine/Alloc.h"

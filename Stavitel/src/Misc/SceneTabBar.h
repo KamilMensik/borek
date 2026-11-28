@@ -77,6 +77,9 @@ private:
         static void
         SwapScene(Ref<Scene> scene);
 
+        static void
+        SetCurrentScenePath(const std::filesystem::path& path);
+
         static std::vector<SceneData> s_OpenedScenes;
         static StringMap<uint32_t> s_OpenedScenesByName;
         static uint32_t s_CurrentScene;

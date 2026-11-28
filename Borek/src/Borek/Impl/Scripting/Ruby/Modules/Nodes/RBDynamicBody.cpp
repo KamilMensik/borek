@@ -1,13 +1,9 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
 #include "Include/Debug/Log.h"
-#include <mruby.h>
-#include <mruby/array.h>
-#include <mruby/boxing_word.h>
-#include <mruby/hash.h>
-#include <mruby/string.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Engine/FZX/Collision.h"
 #include "Include/Base/Entity.h"

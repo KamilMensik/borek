@@ -4,7 +4,7 @@
 
 #include "Include/Base/Node.h"
 #include "Include/Scripting/Ruby/Modules/RBModule.h"
-#include "mrbcpp.h"
+#include "Include/Scripting/Ruby/mrbcpp.h"
 #include <cstdint>
 
 #define NODE_MODULE_METHOD(_name)                       \

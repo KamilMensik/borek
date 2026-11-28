@@ -5,13 +5,7 @@
 #include <sstream>
 #include <string>
 
-#include <mruby.h>
-#include <mruby/array.h>
-#include <mruby/string.h>
-#include <mruby/debug.h>
-#include <mruby/error.h>
-#include <mruby/class.h>
-#include <mruby/internal.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Scripting/Ruby/Misc.h"
 #include "Include/Base/Application.h"
@@ -55,7 +49,7 @@ static mrb_value
 mrb_mod_to_s_(mrb_state *mrb, mrb_value klass)
 {
   if (mrb_sclass_p(klass)) {
-    mrb_value v = mrb_iv_get(mrb, klass, MRB_SYM("__attached__"));
+    mrb_value v = mrb_iv_get(mrb, klass, MRB_SYMBOL("__attached__"));
     mrb_value str = mrb_str_new_lit(mrb, "#<Class:");
 
     if (class_ptr_p(v)) {
@@ -79,66 +73,36 @@ mrb_exc_get_output_(mrb_state *mrb, struct RObject *exc)
   return (mrb_nil_p(mesg)||RSTRING_LEN(mesg)==0) ? cname : mrb_format(mrb, "%v (%v)", mesg, cname);
 }
 
-static mrb_value
-decode_location(mrb_state *mrb, const struct mrb_backtrace_location *entry)
-{
-  mrb_value btline;
-  int32_t lineno;
-  const char *filename;
-
-  if (!entry->irep || !mrb_debug_get_position(mrb, entry->irep, entry->idx, &lineno, &filename)) {
-    btline = mrb_str_new_lit(mrb, "(unknown):0");
-  }
-  else if (lineno != -1) {//debug info was available
-    btline = mrb_format(mrb, "%s:%d", filename, (int)lineno);
-  }
-  else { //all that was left was the stack frame
-    btline = mrb_format(mrb, "%s:0", filename);
-  }
-  if (entry->method_id != 0) {
-    mrb_str_cat_lit(mrb, btline, ":in ");
-    mrb_str_cat_cstr(mrb, btline, mrb_sym_name(mrb, entry->method_id));
-  }
-  return btline;
-}
-
 std::string get_mrb_exc_text()
 {
         std::stringstream res;
 
         mrb_state* mrb = Application::GetRubyEngine().GetRubyVM();
         RObject* exc = mrb->exc;
-        RBasic* ptr = ((RException*)mrb->exc)->backtrace;
+        if (!exc)
+                return "";
 
-        struct RArray *ary = NULL;
-        struct RBacktrace *bt = NULL;
-        mrb_int n = 0;
+        int ai = mrb_gc_arena_save(mrb);
+        mrb->exc = NULL;
+        mrb_value bt_val = mrb_funcall(mrb, mrb_obj_value(exc), "backtrace", 0);
+        mrb->exc = exc;
 
-        if (ptr) {
-                if (ptr->tt == MRB_TT_ARRAY) {
-                        ary = (struct RArray*)ptr;
-                        n = ARY_LEN(ary);
-                } else {
-                        bt = (struct RBacktrace*)ptr;
-                        n = (mrb_int)bt->len;
-                }
-        }
+        struct RArray *ary = mrb_array_p(bt_val) ? mrb_ary_ptr(bt_val) : NULL;
+        mrb_int n = ary ? ARY_LEN(ary) : 0;
 
         if (n != 0) {
                 mrb_value btline;
 
                 res << "trace (most recent call last):\n";
                 for (mrb_int i=n-2; i>0; i--) {
-                        if (ary) btline = ARY_PTR(ary)[i];
-                        else btline = decode_location(mrb, &bt->locations[i]);
+                        btline = ARY_PTR(ary)[i];
                         if (mrb_string_p(btline)) {
                                 res << "[" << i << "] ";
                                 res << RSTRING_PTR(btline) << "\n";
                         }
                 }
 
-                if (ary) btline = ARY_PTR(ary)[0];
-                else btline = decode_location(mrb, &bt->locations[0]);
+                btline = ARY_PTR(ary)[0];
                 if (mrb_string_p(btline)) {
                         res << "[0] " << RSTRING_PTR(btline) << ": ";
                 }
@@ -153,6 +117,7 @@ std::string get_mrb_exc_text()
                 res << RSTRING_PTR(output) << '\n';
         }
 
+        mrb_gc_arena_restore(mrb, ai);
         return res.str();
 }
 

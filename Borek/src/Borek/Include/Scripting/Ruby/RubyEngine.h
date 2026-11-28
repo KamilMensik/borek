@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Scripting/Ruby/Compiler.h"
 

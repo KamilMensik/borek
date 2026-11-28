@@ -6,10 +6,7 @@
 #include <format>
 #include <cstdint>
 
-#include <mruby.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/istruct.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "helper_macros.h"
 
@@ -23,7 +20,7 @@ mrb_value _name(mrb_state* mrb, mrb_value self)
 #define MRB_NUM(_val) mrb_fixnum_value(_val)
 #define MRB_FLOAT(_val) mrb_float_value(mrb, _val)
 #define MRB_STRING(_val) mrb_str_new_cstr(mrb, _val)
-#define MRB_SYM(_val) mrb_intern_cstr(mrb, _val)
+#define MRB_SYMBOL(_val) mrb_intern_cstr(mrb, _val)
 #define MRB_BOOL(_val) mrb_bool_value(_val)
 #define MRB_ISTRUCT_VAL(_val, _type) \
         reinterpret_cast<_type*>(ISTRUCT_PTR(_val))

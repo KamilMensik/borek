@@ -29,6 +29,14 @@ struct SoundAsset : public IAsset {
         uint32_t
         GetType() const override;
 
+        // Resolves the stored path against the current project directory.
+        std::filesystem::path
+        ResolveFilePath() const;
+
+        // Translates engine sound flags into miniaudio sound flags.
+        uint32_t
+        GetMaFlags() const;
+
         std::string filepath;
         BitFlags flags = 0;
         float volume = 1.0f;

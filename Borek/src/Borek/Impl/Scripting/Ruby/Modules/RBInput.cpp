@@ -3,16 +3,12 @@
 #define MAGIC_ENUM_RANGE_MIN 0
 #define MAGIC_ENUM_RANGE_MAX 400
 
-#include <mruby.h>
-#include <mruby/string.h>
-#include <mruby/hash.h>
-#include <mruby/class.h>
-#include "mruby/boxing_word.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include <magic_enum/magic_enum.hpp>
 #include <magic_enum/magic_enum_utility.hpp>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Base/Input.h"
 #include "Include/Scripting/Ruby/RubyEngine.h"
@@ -87,7 +83,7 @@ void Input::Init(RubyEngine& engine)
                 mrb_value num = MRB_NUM(magic_enum::enum_integer<KeyCode>(val));
 
                 mrb_hash_set(mrb, keycodes,
-                             mrb_symbol_value(MRB_SYM(key_code.c_str())), num);
+                             mrb_symbol_value(MRB_SYMBOL(key_code.c_str())), num);
         });
         mrb_obj_freeze(mrb, keycodes);
         mouse_buttons = mrb_hash_new(mrb);
@@ -98,7 +94,7 @@ void Input::Init(RubyEngine& engine)
                 mrb_value num = MRB_NUM(magic_enum::enum_integer<MouseButton>(val));
 
                 mrb_hash_set(mrb, mouse_buttons,
-                             mrb_symbol_value(MRB_SYM(mouse_button.c_str())), num);
+                             mrb_symbol_value(MRB_SYMBOL(mouse_button.c_str())), num);
         });
         mrb_obj_freeze(mrb, mouse_buttons);
 

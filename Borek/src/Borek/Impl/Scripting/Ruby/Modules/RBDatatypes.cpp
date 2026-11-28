@@ -3,17 +3,7 @@
 #include "glm/ext/quaternion_geometric.hpp"
 #include <format>
 
-#include <mruby.h>
-#include <mruby/value.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/data.h>
-#include <mruby/istruct.h>
-#include <mruby/array.h>
-#include <mruby/common.h>
-#include <mruby/class.h>
-#include <mruby/internal.h>
+#include <Include/Scripting/Ruby/mruby.h>
 #include <glm/ext/vector_float2.hpp>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/ext/vector_float4.hpp>
@@ -21,7 +11,7 @@
 #include <glm/ext/vector_int3.hpp>
 #include <glm/ext/vector_int4.hpp>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 #include <ECS/Component.h>
 
 #include "Include/Core.h"

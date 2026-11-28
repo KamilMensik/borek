@@ -1,14 +1,8 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include <mruby.h>
-#include <mruby/value.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/data.h>
-#include <mruby/array.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Components/TagComponent.h"
 #include "Include/Base/Entity.h"
@@ -29,7 +23,7 @@ static MRB_FUNC(Initialize)
 
         mrb_value arr = mrb_ary_new_capa(mrb, tags.size());
         for (int i = 0; Symbol& tag : tags) {
-                mrb_ary_set(mrb, arr, i, mrb_symbol_value(MRB_SYM(tag.Str().c_str())));
+                mrb_ary_set(mrb, arr, i, mrb_symbol_value(MRB_SYMBOL(tag.Str().c_str())));
                 i++;
         }
 

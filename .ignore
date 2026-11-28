@@ -3,3 +3,5 @@ Stavitel/assets/
 Sandbox/
 compile_commands.json
 Borek/src/Borek/impl/Base/Renderer2D.cpp
+Borek/src/Borek/Impl/Scripting/Ruby/mruby.c
+Borek/src/Borek/Include/Scripting/Ruby/mruby.h

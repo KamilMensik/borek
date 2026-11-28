@@ -6,7 +6,7 @@
 #include <filesystem>
 #include <iostream>
 
-#include <mrbcpp.h>
+#include <Include/Scripting/Ruby/mrbcpp.h>
 #include <glm/ext/vector_float2.hpp>
 #include <yaml-cpp/yaml.h>
 
@@ -481,28 +481,75 @@ public:
                 SceneTabBar::Deinit();
         }
 
+        // The editor tab's scene is replaced by runtime scenes while a playtest
+        // is running. Keep a reference to the scene the playtest started from
+        // so a late ChangeSceneEvent cannot make us restore the wrong scene.
+        void
+        CaptureEditorScene()
+        {
+                m_PlaytestEditorScene = SceneTabBar::GetCurrentScene();
+                if (m_PlaytestEditorScene)
+                        m_PlaytestEditorScenePath = m_PlaytestEditorScene->GetPath();
+                else
+                        m_PlaytestEditorScenePath = Project::Instance().last_scene_opened_path;
+        }
+
+        void
+        RestoreEditorScene()
+        {
+                if (m_PlaytestEditorScene) {
+                        auto path = m_PlaytestEditorScene->GetPath();
+                        BOREK_ENGINE_INFO("Restoring playtest scene: {}", path.string());
+
+                        // RuntimeChangeScene replaced the editor tab's scene with
+                        // a runtime scene; put the saved editor scene back there
+                        // and uninitialize whatever scene is currently active.
+                        Application::SetScene(m_PlaytestEditorScene);
+                        SceneTabBar::RuntimeChangeScene(m_PlaytestEditorScene);
+                        Project::InstanceM()->last_scene_opened_path =
+                                path.string()[0] == '#' ? "" : path;
+                        return;
+                }
+
+                auto path = m_PlaytestEditorScenePath.empty()
+                                    ? Project::Instance().last_scene_opened_path
+                                    : m_PlaytestEditorScenePath;
+                BOREK_ENGINE_INFO("Restoring playtest scene: {}", path.string());
+                SceneTabBar::ChangeScene(path, true);
+        }
+
         void OnUpdate(float delta) override
         {
                 if (EditorState::game_state == GameState::kRestarting) {
                         m_EditorLayer->OnGameEnded();
-                        auto path = Project::Instance().last_scene_opened_path;
-                        SceneTabBar::ChangeScene(path, true);
+                        Application::ClearEvents();
+                        RestoreEditorScene();
+                        Application::ClearEvents();
                         m_EditorLayer->OnGameStarted();
                         m_Started = true;
                         EditorState::game_state = GameState::kPlaying;
                         m_CurrentScene->Initialize();
 
                 } else if (IsPlaying() && !m_Started) {
+                        CaptureEditorScene();
                         m_EditorLayer->OnGameStarted();
                         SceneTabBar::SaveScene();
                         m_Started = true;
                         m_CurrentScene->Initialize();
                 } else if (!IsPlaying() && m_Started) {
                         m_EditorLayer->OnGameEnded();
-                        auto path = Project::Instance().last_scene_opened_path;
-                        BOREK_ENGINE_INFO("Changing to scene: {}", path.string());
-                        SceneTabBar::ChangeScene(path, true);
+                        // Drop scene-change events queued during the last
+                        // scripted frame. Otherwise they are dispatched while
+                        // the editor is already stopped and change the scene
+                        // we are about to restore.
+                        Application::ClearEvents();
+                        RestoreEditorScene();
+                        // Scene teardown can invoke Ruby on_destroy callbacks
+                        // which queue more events; discard those as well.
+                        Application::ClearEvents();
                         m_Started = false;
+                        m_PlaytestEditorScene = nullptr;
+                        m_PlaytestEditorScenePath.clear();
                         m_SpriteGrid.Clear();
                 }
 
@@ -686,9 +733,12 @@ public:
 
         void ChangeSceneFunc(const std::string& path) override
         {
-                if (!IsPlaying()) {
+                // While a playtest session is active, scene changes belong to
+                // the running game even on the frame where the state switches
+                // back to kStopped but the editor scene has not been restored
+                // yet.
+                if (!m_Started && !IsPlaying()) {
                         SceneTabBar::ChangeScene(path);
-                        Project::InstanceM()->last_scene_opened_path = path;
                 } else {
                         Application::ChangeSceneFunc(path);
                         SceneTabBar::RuntimeChangeScene(m_CurrentScene);
@@ -707,9 +757,12 @@ public:
                 mrb_state* mrb = m_RubyEngine->GetRubyVM();
                 RBModules::ChangesExporter::Reset(mrb);
                 m_EditorLayer->OnGameEnded();
-                auto path = Project::Instance().last_scene_opened_path;
-                SceneTabBar::ChangeScene(path, true);
+                Application::ClearEvents();
+                RestoreEditorScene();
+                Application::ClearEvents();
                 m_Started = false;
+                m_PlaytestEditorScene = nullptr;
+                m_PlaytestEditorScenePath.clear();
                 EditorState::game_state = GameState::kStopped;
                 BOREK_ENGINE_ERROR("{}", get_mrb_exc_text());
                 Notifications::Add(Notification()
@@ -772,6 +825,8 @@ public:
         ProjectLayer* m_ProjectLayer = nullptr;
 
         bool m_Started = false;
+        Ref<Scene> m_PlaytestEditorScene;
+        std::filesystem::path m_PlaytestEditorScenePath;
 
         bool m_IsDragging = false;
 };

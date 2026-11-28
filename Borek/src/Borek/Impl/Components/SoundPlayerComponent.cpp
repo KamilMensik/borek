@@ -3,7 +3,11 @@
 #include "Include/Components/SoundplayerComponent.h"
 #include "Include/Base/MsgConnection.h"
 #include "Include/Base/Sound.h"
+#include "Include/Debug/Log.h"
 #include "Include/Engine/Alloc.h"
+
+#include <filesystem>
+#include <string>
 
 namespace Borek {
 
@@ -20,7 +24,8 @@ SoundPlayerComponent::~SoundPlayerComponent()
         if (flags.HasFlags(SoundPlayerFlags_Playing))
                 Stop();
 
-        ma_sound_uninit(sound.get());
+        if (sound)
+                ma_sound_uninit(sound.get());
 }
 SoundPlayerComponent::SoundPlayerComponent(const SoundPlayerComponent& other)
 {
@@ -73,22 +78,45 @@ SoundPlayerComponent::Play()
                 return;
 
         if (!sound) {
+                std::string path = asset->ResolveFilePath().string();
                 sound = NewUniq<ma_sound>();
-                ma_sound_init_from_file(&SoundEngine::Get(),
-                                        asset->filepath.c_str(),
-                                        asset->flags, NULL, NULL, sound.get());
+
+                ma_result result = ma_sound_init_from_file(&SoundEngine::Get(),
+                                                           path.c_str(),
+                                                           asset->GetMaFlags(),
+                                                           NULL, NULL, sound.get());
+                if (result != MA_SUCCESS) {
+                        BOREK_ENGINE_ERROR("Failed to load sound '{}' from '{}' (miniaudio error {})",
+                                           asset->filepath, path, (int)result);
+                        sound.reset();
+                        return;
+                }
+
                 ma_sound_set_volume(sound.get(), asset->volume);
+                BOREK_ENGINE_INFO("Loaded sound '{}' from '{}'", asset->filepath, path);
+        }
+
+        ma_result result = ma_sound_seek_to_second(sound.get(), 0.0f);
+        if (result != MA_SUCCESS) {
+                BOREK_ENGINE_ERROR("Failed to rewind sound '{}' (miniaudio error {})",
+                                   asset->filepath, (int)result);
+                return;
+        }
+
+        result = ma_sound_start(sound.get());
+        if (result != MA_SUCCESS) {
+                BOREK_ENGINE_ERROR("Failed to play sound '{}' (miniaudio error {})",
+                                   asset->filepath, (int)result);
+                return;
         }
 
         flags.SetFlags(SoundPlayerFlags_Playing, true);
-        ma_sound_seek_to_second(sound.get(), 0.0f);
-        ma_sound_start(sound.get());
 }
 
 void
 SoundPlayerComponent::Stop()
 {
-        if (!(flags & SoundPlayerFlags_Playing))
+        if (!sound || !(flags & SoundPlayerFlags_Playing))
                 return;
 
         flags.SetFlags(SoundPlayerFlags_Playing, false);
@@ -99,15 +127,17 @@ void
 SoundPlayerComponent::Switch(const Asset<SoundAsset> asset)
 {
         Stop();
-        ma_sound_uninit(sound.get());
-        sound = nullptr;
+        if (sound) {
+                ma_sound_uninit(sound.get());
+                sound.reset();
+        }
         this->asset = asset;
 }
 
 bool
 SoundPlayerComponent::Finished()
 {
-        if (!(flags & SoundPlayerFlags_Playing && ma_sound_at_end(sound.get())))
+        if (!sound || !(flags & SoundPlayerFlags_Playing && ma_sound_at_end(sound.get())))
                 return false;
         
         flags.SetFlags(SoundPlayerFlags_Playing, false);

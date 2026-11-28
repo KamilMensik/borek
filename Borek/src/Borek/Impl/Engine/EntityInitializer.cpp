@@ -2,10 +2,8 @@
 
 #include "Include/Debug/Log.h"
 #include "Include/Engine/Assets/Asset.h"
-#include <mrbcpp.h>
-#include <mruby/boxing_word.h>
-#include <mruby/value.h>
-#include <mruby/hash.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Engine/EntityInitializer.h"
 #include "Include/Components/TransformComponent.h"

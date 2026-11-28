@@ -2,11 +2,9 @@
 
 #include <string>
 
-#include <mruby.h>
-#include <mruby/string.h>
-#include <mruby/class.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include "mrbcpp.h"
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 namespace mrbcpp {
 

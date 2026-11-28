@@ -1,10 +1,7 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include <mrbcpp.h>
-#include <mruby/istruct.h>
-#include <mruby/data.h>
-#include <mruby/proc.h>
-#include <mruby/string.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Debug/Log.h"
 #include "Include/Scripting/Ruby/Modules/RBIter.h"

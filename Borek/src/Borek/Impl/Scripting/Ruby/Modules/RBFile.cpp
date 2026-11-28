@@ -3,14 +3,8 @@
 #include "Include/Engine/Utils/StringHelpers.h"
 #include "Include/Scripting/Ruby/Modules/RBIter.h"
 #include <filesystem>
-#include <mrbcpp.h>
-#include <mruby/value.h>
-#include <mruby/istruct.h>
-#include <mruby/boxing_word.h>
-#include <mruby/data.h>
-#include <mruby/class.h>
-#include <mruby/proc.h>
-#include <mruby/string.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Scripting/Ruby/Modules/RBFile.h"
 #include "Include/Core.h"

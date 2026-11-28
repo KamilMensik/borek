@@ -28,6 +28,26 @@ SceneTabBar::Deinit()
 }
 
 void
+SceneTabBar::SetCurrentScenePath(const std::filesystem::path& path)
+{
+        if (s_CurrentScene == UINT32_MAX || s_CurrentScene >= s_OpenedScenes.size())
+                return;
+
+        Ref<Scene>& scene = s_OpenedScenes[s_CurrentScene].scene;
+        if (!scene)
+                return;
+
+        s_OpenedScenesByName.erase(scene->GetPath());
+
+        const bool anonymous = path.empty() || path.string()[0] == '#';
+        scene->SetPath(path, !anonymous);
+        s_OpenedScenesByName[scene->GetPath()] = s_CurrentScene;
+
+        Project::InstanceM()->last_scene_opened_path =
+                anonymous ? "" : scene->GetPath();
+}
+
+void
 SceneTabBar::ChangeScene(Ref<Scene> scene)
 {
         auto it = s_OpenedScenesByName.find(scene->GetPath());
@@ -51,20 +71,18 @@ SceneTabBar::ChangeSceneEmpty()
         Ref<Scene> new_scene = NewRef<Scene>();
         Application::SetScene(new_scene);
 
+        std::string anonymous_name;
         for (int i = 0;; i++) {
-                std::string anonymous_name = std::format("#{}", i);
+                anonymous_name = std::format("#{}", i);
                 auto it = s_OpenedScenesByName.find(anonymous_name);
-                if (it == s_OpenedScenesByName.end()) {
-                        new_scene->SetPath(anonymous_name, false);
+                if (it == s_OpenedScenesByName.end())
                         break;
-                }
         }
 
         s_CurrentScene = s_OpenedScenes.size();
         s_ForceSelectScene = s_CurrentScene;
         s_OpenedScenes.emplace_back(new_scene, NewUniq<CommandHandler>(), true);
-        s_OpenedScenesByName[new_scene->GetPath()] = s_CurrentScene;
-        Project::InstanceM()->last_scene_opened_path = "";
+        SetCurrentScenePath(anonymous_name);
 }
 
 void
@@ -86,7 +104,7 @@ SceneTabBar::ChangeScene(const std::filesystem::path& path, bool force)
                 s_OpenedScenes[it->second].scene = new_scene;
                 s_CurrentScene = it->second;
                 s_ForceSelectScene = s_CurrentScene;
-                Project::InstanceM()->last_scene_opened_path = s_OpenedScenes[s_CurrentScene].scene->GetPath();
+                SetCurrentScenePath(new_scene->GetPath());
                 return;
         }
 
@@ -112,9 +130,7 @@ SceneTabBar::ChangeScene(const std::filesystem::path& path, bool force)
         s_CurrentScene = s_OpenedScenes.size();
         s_ForceSelectScene = s_CurrentScene;
         s_OpenedScenes.emplace_back(new_scene, NewUniq<CommandHandler>(), true);
-        s_OpenedScenesByName[new_scene->GetPath()] = s_CurrentScene;
-        Project::InstanceM()->last_scene_opened_path =
-                new_scene->GetPath().string()[0] == '#' ? "" : new_scene->GetPath();
+        SetCurrentScenePath(new_scene->GetPath());
 }
 
 void
@@ -138,18 +154,16 @@ SceneTabBar::RemoveScene(Ref<Scene> scene)
                 scene = NewRef<Scene>();
                 scene->Init();
                 s_OpenedScenes.emplace_back(scene, NewUniq<CommandHandler>(), true);
-                s_OpenedScenesByName["#0"] = 0;
                 s_CurrentScene = 0;
                 s_ForceSelectScene = 0;
-                scene->SetPath("#0", false);
+                SetCurrentScenePath("#0");
                 Application::SetScene(scene);
-                Project::InstanceM()->last_scene_opened_path = "";
         } else if (is_selected) {
                 s_CurrentScene = s_OpenedScenes.size() - 1;
                 s_ForceSelectScene = s_CurrentScene;
                 EnableScene(s_OpenedScenes.back().scene);
                 Application::SetScene(GetCurrentScene());
-                Project::InstanceM()->last_scene_opened_path = s_OpenedScenes[s_CurrentScene].scene->GetPath();
+                SetCurrentScenePath(GetCurrentScene()->GetPath());
         }
 }
 
@@ -180,9 +194,7 @@ SceneTabBar::OnImguiRender()
                 ass.scene_path += 'f';
                 ass.Serialize(FileExplorer::GetSelected());
                 s_OpenedScenes[s_CurrentScene].is_modified = false;
-                s_OpenedScenesByName.erase(GetCurrentScene()->GetPath());
-                s_OpenedScenes[s_CurrentScene].scene->SetPath(FileExplorer::GetSelected());
-                s_OpenedScenesByName[GetCurrentScene()->GetPath()] = s_CurrentScene;
+                SetCurrentScenePath(FileExplorer::GetSelected());
                 s_ForceSelectScene = s_CurrentScene;
                 SceneSerializer(Application::GetScene()).Serialize(ass.scene_path);
         }
@@ -219,7 +231,7 @@ SceneTabBar::OnImguiRender()
                                 s_CurrentScene = i;
                                 EnableScene(scene);
                                 Application::SetScene(scene);
-                                Project::InstanceM()->last_scene_opened_path = scene->GetPath();
+                                SetCurrentScenePath(scene->GetPath());
                         }
                         ImGui::EndTabItem();
                 }
@@ -282,7 +294,7 @@ SceneTabBar::SwapScene(Ref<Scene> scene)
         s_ForceSelectScene = index;
         EnableScene(scene);
         Application::SetScene(s_OpenedScenes[s_CurrentScene].scene);
-        Project::InstanceM()->last_scene_opened_path = scene->GetPath();
+        SetCurrentScenePath(scene->GetPath());
 }
 
 CommandHandler&

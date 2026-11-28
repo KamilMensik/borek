@@ -1,12 +1,8 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
 #include "glm/ext/vector_float2.hpp"
-#include <mrbcpp.h>
-#include <mruby.h>
-#include <mruby/hash.h>
-#include <mruby/boxing_word.h>
-#include <mruby/value.h>
-#include <mruby/array.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Base/Entity.h"
 #include "Include/Components/SpriteComponent.h"

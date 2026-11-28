@@ -12,7 +12,7 @@
 #include <imgui/misc/cpp/imgui_stdlib.h>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/ext/vector_float4.hpp>
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 #include <ECS/World.h>
 
 #include <Borek/Include/Base/Application.h>

@@ -16,9 +16,18 @@ void
 Project::Serialize(const std::string& path)
 {
         YAML::Emitter out;
+
+        auto relative_path = [](const std::filesystem::path& p) {
+                if (p.empty())
+                        return std::string();
+
+                std::string result = Utils::Path::ToRelative(p).string();
+                return result == "." ? std::string() : result;
+        };
+
         out << YAML::BeginMap;
-        out << YAML::Key << "last_scene_opened_path" << YAML::Value << Utils::Path::ToRelative(s_Instance.last_scene_opened_path);
-        out << YAML::Key << "start_scene_path" << YAML::Value << Utils::Path::ToRelative(s_Instance.start_scene_path);
+        out << YAML::Key << "last_scene_opened_path" << YAML::Value << relative_path(s_Instance.last_scene_opened_path);
+        out << YAML::Key << "start_scene_path" << YAML::Value << relative_path(s_Instance.start_scene_path);
         out << YAML::EndMap;
 
         std::ofstream fout(path);

@@ -40,8 +40,6 @@ target_include_directories(imsearch PRIVATE "./imsearch"
                                             "./imgui")
 target_link_libraries(BOREK imsearch)
 
-target_link_libraries(BOREK ${CMAKE_SOURCE_DIR}/Borek/vendor/mruby/build/host/lib/libmruby.a)
-
 target_include_directories(BOREK PUBLIC "./spdlog/include"
                                         "./../vendor"
                                         "./magic_enum/include"
@@ -51,7 +49,6 @@ target_include_directories(BOREK PUBLIC "./spdlog/include"
                                         "./glm"
                                         "./stb"
                                         "./yaml-cpp/include"
-                                        "./mruby/include"
                                         "./msdf-atlas-gen"
                                         "./freetype/include",
                                         "./miniaudio",

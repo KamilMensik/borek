@@ -3,12 +3,9 @@
 
 #include <cstdio>
 
-#include <mruby.h>
-#include <mruby/compile.h>
-#include <mruby/irep.h>
-#include <mruby/dump.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Scripting/Ruby/RubyScript.h"
 #include "Include/Base/Application.h"

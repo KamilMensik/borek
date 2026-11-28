@@ -1,13 +1,8 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include "Include/Debug/Log.h"
-#include <mrbcpp.h>
-#include <mruby/value.h>
-#include <mruby/istruct.h>
-#include <mruby/boxing_word.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Scripting/Ruby/Modules/RBMsgConnection.h"
-#include "Include/Core.h"
 #include "Include/Base/MsgConnection.h"
 
 namespace Borek {

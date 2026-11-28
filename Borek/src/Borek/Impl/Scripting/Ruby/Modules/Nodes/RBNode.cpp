@@ -5,13 +5,8 @@
 #include "Include/Scripting/Ruby/Modules/Nodes/RBCamera.h"
 #include "Include/Scripting/Ruby/Modules/Nodes/RBParticleEmmiter.h"
 #include "Include/Scripting/Ruby/Modules/Nodes/RBTilemap.h"
-#include <mrbcpp.h>
-#include <mruby.h>
-#include <mruby/array.h>
-#include <mruby/boxing_word.h>
-#include <mruby/hash.h>
-#include <mruby/string.h>
-#include <mruby/value.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Components/TagComponent.h"
 #include "Include/Base/Entity.h"

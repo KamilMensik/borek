@@ -197,7 +197,7 @@ ResourceAssetifier::AssetifySound(const fs::path& path)
                 return;
 
         Uniq<SoundAsset> snd = NewUniq<SoundAsset>();
-        snd->filepath = path;
+        snd->filepath = Utils::Path::ToRelative(path).string();
         snd->Serialize(asset_path);
 
         AssetManager::Refresh(Utils::Path::ToRelative(path).string(), std::move(snd));

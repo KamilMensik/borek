@@ -7,12 +7,9 @@
 
 #include "Include/Scripting/Ruby/Modules/RBDatatypes.h"
 #include "Include/Scripting/Ruby/Modules/RBNDatatypes.h"
-#include <mruby.h>
-#include <mruby/array.h>
-#include <mruby/boxing_word.h>
-#include <mruby/hash.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Scripting/Ruby/RubyEngine.h"
 #include "Include/Scripting/Ruby/Modules/Nodes/RBAnimatedSprite.h"

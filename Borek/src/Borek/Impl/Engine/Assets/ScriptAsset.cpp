@@ -4,12 +4,8 @@
 #include <cstring>
 #include <fstream>
 
-#include <mruby.h>
-#include <mruby/boxing_word.h>
-#include <mruby/class.h>
-#include <mruby/irep.h>
-#include <mruby/hash.h>
-#include <mrbcpp.h>
+#include <Include/Scripting/Ruby/mruby.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Debug/Log.h"
 #include "Include/Engine/Assets/IAsset.h"
@@ -101,7 +97,7 @@ ScriptAsset::Deserialize(const fs::path &path)
 
         uint32_t cname_size;
         asset.read(RCAST<char*>(&cname_size), sizeof(uint32_t));
-        class_name.resize(cname_size + 1);
+        class_name.resize(cname_size);
 
         asset.read(class_name.data(), cname_size)
              .read(RCAST<char*>(&flags), sizeof(uint32_t))
@@ -127,16 +123,28 @@ ScriptAsset::Load()
         }
 
         mrb_load_irep_buf(mrb, code, code_size);
-        if (mrb->exc)
+        if (mrb->exc) {
                 mrb_print_error(mrb);
+                mrb->exc = nullptr;
+                mrb_gc_arena_restore(mrb, ai);
+                ruby_class = 0;
+                BOREK_ENGINE_ERROR(
+                    "Failed to load bytecode for script class '{}'. The .scr asset "
+                    "is incompatible with this mruby version; recompile it from "
+                    "its .rb source.",
+                    class_name);
+                return;
+        }
 
-        mrb_gc_arena_restore((mrb_state*)Application::GetRubyEngine().GetRubyVM(), ai);
+        mrb_gc_arena_restore(mrb, ai);
 
         if (!res)
                 res = get_class(tokens);
 
         if (res == nullptr) {
+                ruby_class = 0;
                 BOREK_ENGINE_ERROR("Couldnt find class {}", class_name);
+                return;
         }
 
         ruby_class = RCAST<uint64_t>(res);

@@ -3,7 +3,7 @@
 #include "Include/Debug/Log.h"
 #include "Include/Engine/Exceptions/RubyException.h"
 #include <cstdint>
-#include <mruby.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Base/MsgConnection.h"
 #include "Include/Base/Application.h"
@@ -23,6 +23,9 @@ MsgConnection::Call(uint64_t args)
 
         const mrb_value val{args};
         const auto& rsc = Entity{entity_id}.GetComponent<RubyScriptComponent>();
+        if (!rsc.ruby_instance)
+                return;
+
         mrb_state* mrb = Application::GetRubyEngine().GetRubyVM();
         if (args == UINT64_MAX) {
                 mrb_funcall_id(mrb, { rsc.ruby_instance }, rbsym, 0);

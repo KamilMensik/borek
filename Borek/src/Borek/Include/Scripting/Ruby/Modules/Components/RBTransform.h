@@ -3,7 +3,7 @@
 #pragma once
 
 #include "Include/Scripting/Ruby/Modules/RBModule.h"
-#include "mrbcpp.h"
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 struct RBClass;
 

@@ -3,7 +3,7 @@
 #include "Include/Components/AnimatedSpriteComponent.h"
 #include "Include/Components/ZIndexComponent.h"
 #include "Include/Engine/FZX/LTDGrid/SmallList.h"
-#include "mrbcpp.h"
+#include "Include/Scripting/Ruby/mrbcpp.h"
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -12,8 +12,7 @@
 
 #include <ECS/World.h>
 #include <glm/trigonometric.hpp>
-#include <mruby.h>
-#include <mruby/hash.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Base/Random.h"
 #include "Include/Debug/WithChange.h"
@@ -261,6 +260,9 @@ void
 Application::RunEntityScripts(double delta)
 {
         for (auto [id, script] : Query<IDComponent, RubyScriptComponent>()) {
+                if (!script->ruby_instance)
+                        continue;
+
                 if (!script->initialized) {
                         mrb_funcall(m_RubyEngine->GetRubyVM(),
                                     { script->ruby_instance },

@@ -7,13 +7,7 @@
 #include "Include/Scripting/Ruby/Modules/RBMsgConnection.h"
 #include "Include/Scripting/Ruby/Modules/RBNDatatypes.h"
 #include "Include/Scripting/Ruby/Modules/RBYaml.h"
-#include <mruby.h>
-#include <mruby/compile.h>
-#include <mruby/array.h>
-#include <mruby/class.h>
-#include <mruby/value.h>
-#include <mruby/variable.h>
-#include <mruby/string.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Scripting/Ruby/RubyEngine.h"
 #include "Include/Debug/Log.h"

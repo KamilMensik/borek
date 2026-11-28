@@ -51,6 +51,14 @@ public:
                 T ev(std::forward<Args>(args)...);
                 ev.Notify();
         }
+
+        // Discards events queued for the next tick. Used when ending a playtest
+        // so runtime events cannot leak into editor mode.
+        static void
+        ClearEvents()
+        {
+                s_Instance->m_EventQueue.Clear();
+        }
         static void OpenPopup(Popup* popup);
         static RubyEngine& GetRubyEngine();
         static std::pair<glm::vec2, glm::vec2> GetMouseOffset();

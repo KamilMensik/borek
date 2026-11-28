@@ -1,20 +1,10 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include "Include/Debug/Log.h"
-#include "Include/Engine/Assets/Asset.h"
-#include "Include/Scripting/Ruby/Modules/RBAsset.h"
-#include "Include/Scripting/Ruby/Modules/RBDatatypes.h"
-#include "mruby/variable.h"
 #include <cstdint>
 #include <unordered_map>
 
-#include <mruby.h>
-#include <mruby/array.h>
-#include <mruby/boxing_word.h>
-#include <mruby/hash.h>
-#include <mruby/value.h>
-#include <mruby/string.h>
-#include <mrbcpp.h>
+#include <Include/Scripting/Ruby/mruby.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Scripting/Ruby/RubyEngine.h"
 #include "Include/Scripting/Ruby/Modules/Nodes/RBValue.h"
@@ -22,6 +12,9 @@
 #include "Include/Components/ValueComponent.h"
 #include "Include/Scripting/Ruby/Modules/Nodes/RBNode.h"
 #include "Include/Base/Application.h"
+#include "Include/Engine/Assets/Asset.h"
+#include "Include/Scripting/Ruby/Modules/RBAsset.h"
+#include "Include/Scripting/Ruby/Modules/RBDatatypes.h"
 
 namespace Borek {
 namespace RBModules {

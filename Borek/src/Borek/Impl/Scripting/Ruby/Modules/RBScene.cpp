@@ -2,15 +2,9 @@
 
 #include <string_view>
 
-#include <mruby.h>
-#include <mruby/value.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/data.h>
-#include <mruby/class.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 #include <ECS/Component.h>
 
 #include "Include/Scripting/Ruby/RubyEngine.h"

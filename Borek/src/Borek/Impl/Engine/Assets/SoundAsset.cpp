@@ -9,6 +9,7 @@
 #include "Include/Engine/Assets/SoundAsset.h"
 #include "Include/Core.h"
 #include "Include/Engine/Assets/AssetFlags.h"
+#include "Include/Engine/Utils/PathHelpers.h"
 
 namespace Borek {
 
@@ -41,21 +42,40 @@ SoundAsset::Deserialize(const fs::path &path)
              .read(RCAST<char*>(&volume), sizeof(float))
              .read(RCAST<char*>(&filepath_size), sizeof(int));
 
-        filepath.resize(filepath_size + 1);
+        filepath.resize(filepath_size);
         asset.read(filepath.data(), filepath_size);
 }
 
 void
 SoundAsset::Load()
 {
-        BitFlags sound_flags;
-        sound_flags.SetFlags(MA_SOUND_FLAG_STREAM, flags.HasFlags(SoundFlags_Stream));
-        sound_flags.SetFlags(MA_SOUND_FLAG_LOOPING, flags.HasFlags(SoundFlags_Looping));
 }
 
 void
 SoundAsset::Unload()
 {
+}
+
+fs::path
+SoundAsset::ResolveFilePath() const
+{
+        fs::path path(filepath);
+        if (path.is_absolute())
+                return path;
+
+        return Utils::Path::FromRelative(path);
+}
+
+uint32_t
+SoundAsset::GetMaFlags() const
+{
+        uint32_t ma_flags = 0;
+        if (flags.HasFlags(SoundFlags_Stream))
+                ma_flags |= MA_SOUND_FLAG_STREAM;
+        if (flags.HasFlags(SoundFlags_Looping))
+                ma_flags |= MA_SOUND_FLAG_LOOPING;
+
+        return ma_flags;
 }
 
 uint32_t

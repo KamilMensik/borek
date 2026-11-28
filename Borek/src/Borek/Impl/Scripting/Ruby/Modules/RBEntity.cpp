@@ -4,13 +4,9 @@
 #include "Include/Debug/Log.h"
 #include <cstdint>
 
-#include <mruby.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/class.h>
+#include <Include/Scripting/Ruby/mruby.h>
 
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Scripting/Ruby/RubyEngine.h"
 #include "Include/Scripting/Ruby/Modules/RBEntity.h"

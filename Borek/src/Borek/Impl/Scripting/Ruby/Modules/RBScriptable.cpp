@@ -1,14 +1,8 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
 #include "Include/Base/Application.h"
-#include "Include/Debug/Log.h"
-#include <mruby.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/hash.h>
-#include <mruby/boxing_word.h>
-#include <mrbcpp.h>
+#include <Include/Scripting/Ruby/mruby.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Engine/Utils/PathHelpers.h"
 #include "Include/Engine/Utils/StringHelpers.h"

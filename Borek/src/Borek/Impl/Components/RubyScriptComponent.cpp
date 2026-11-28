@@ -2,9 +2,8 @@
 
 #include "Include/Debug/Log.h"
 #include "Include/Engine/Exceptions/RubyException.h"
-#include <mruby.h>
-#include <mruby/value.h>
-#include <mrbcpp.h>
+#include <Include/Scripting/Ruby/mruby.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Components/RubyScriptComponent.h"
 #include "Include/Base/Application.h"
@@ -19,6 +18,11 @@ bool RubyScriptComponent::Initialize(Entity e)
 {
         if (!script.IsValid())
                 return false;
+
+        if (!script.Convert().ruby_class) {
+                BOREK_ENGINE_ERROR("Ruby class for script asset is not loaded; skipping script on entity {}", e.GetId());
+                return false;
+        }
 
         mrb_state* mrb = Application::GetRubyEngine().GetRubyVM();
         mrb_value entity_id = mrb_fixnum_value(e.GetId());
@@ -38,7 +42,7 @@ bool RubyScriptComponent::Initialize(Entity e)
 
 void RubyScriptComponent::OnUpdate(float delta)
 {
-        if (!script.IsValid())
+        if (!script.IsValid() || !ruby_instance)
                 return;
 
         mrb_value instance = { ruby_instance };
@@ -52,7 +56,7 @@ void RubyScriptComponent::OnUpdate(float delta)
 
 void RubyScriptComponent::OnDestroy()
 {
-        if (!script.IsValid())
+        if (!script.IsValid() || !ruby_instance)
                 return;
 
         mrb_value instance = { ruby_instance };

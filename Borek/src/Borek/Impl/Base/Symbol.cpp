@@ -4,7 +4,7 @@
 #include <cstdint>
 
 #include <iostream>
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Base/Application.h"
 #include "Include/Base/Symbol.h"

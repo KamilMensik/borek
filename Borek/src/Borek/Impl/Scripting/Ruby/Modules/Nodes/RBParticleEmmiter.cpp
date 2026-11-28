@@ -1,13 +1,7 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
-#include <mruby.h>
-#include <mruby/array.h>
-#include <mruby/string.h>
-#include <mruby/boxing_word.h>
-#include <mruby/hash.h>
-#include <mruby/class.h>
-#include <mruby/data.h>
-#include <mrbcpp.h>
+#include <Include/Scripting/Ruby/mruby.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Scripting/Ruby/RubyEngine.h"
 #include "Include/Base/Entity.h"

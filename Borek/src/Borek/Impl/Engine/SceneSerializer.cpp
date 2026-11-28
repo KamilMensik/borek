@@ -15,7 +15,7 @@
 #include <yaml-cpp/emittermanip.h>
 #include <ECS/World.h>
 #include <magic_enum/magic_enum.hpp>
-#include <mrbcpp.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
 
 #include "Include/Engine/SceneSerializer.h"
 #include "Include/Base/UUID.h"

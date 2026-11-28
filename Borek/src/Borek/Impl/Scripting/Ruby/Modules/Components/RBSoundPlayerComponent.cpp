@@ -1,14 +1,8 @@
 // Copyright 2024-2025 <kamilekmensik@gmail.com>
 
 #include "Include/Scripting/Ruby/Modules/RBMsgConnection.h"
-#include <mrbcpp.h>
-#include <mruby.h>
-#include <mruby/value.h>
-#include <mruby/string.h>
-#include <mruby/variable.h>
-#include <mruby/value.h>
-#include <mruby/data.h>
-#include <mruby/istruct.h>
+#include "Include/Scripting/Ruby/mrbcpp.h"
+#include <Include/Scripting/Ruby/mruby.h>
 
 #include "Include/Components/SoundplayerComponent.h"
 #include "Include/Base/Entity.h"
