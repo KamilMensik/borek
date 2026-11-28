@@ -182,7 +182,7 @@ void ImGuiLayer::OnAttach()
                 Application::GetWindow().WindowImpl());
 
         ImGui_ImplGlfw_InitForOpenGL(window, true);
-        ImGui_ImplOpenGL3_Init("#version 460");
+        ImGui_ImplOpenGL3_Init("#version 450");
 
         const AbstractWindow& wn = Application::GetWindow();
         io.DisplaySize = ImVec2(wn.GetWidth(), wn.GetHeight());

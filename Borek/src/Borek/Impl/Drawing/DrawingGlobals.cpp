@@ -4,7 +4,7 @@
 #include "Include/Graphics/Shader.h"
 
 constexpr const char* qshader_vertex_source =
-"#version 460 core\n"
+"#version 450 core\n"
 "layout(location = 0) in vec3 a_Position;"
 "layout(location = 1) in vec4 a_Color;"
 "layout(location = 2) in vec2 a_TexCord;"
@@ -22,7 +22,7 @@ constexpr const char* qshader_vertex_source =
 "}";
 
 constexpr const char* qshader_fragment_source =
-"#version 460 core\n"
+"#version 450 core\n"
 "layout(location = 0) out vec4 color;"
 "uniform sampler2D[32] u_Textures;"
 "layout(location = 0) in vec4 e_Color;"
@@ -69,7 +69,7 @@ constexpr const char* qshader_fragment_source =
 "}";
 
 constexpr const char* fshader_vertex_source =
-"#version 460 core\n"
+"#version 450 core\n"
 "layout(location = 0) in vec3 a_Position;"
 "layout(location = 1) in vec4 a_Color;"
 "layout(location = 2) in vec2 a_TexCord;"
@@ -84,7 +84,7 @@ constexpr const char* fshader_vertex_source =
 "}";
 
 constexpr const char* fshader_fragment_source =
-"#version 460 core\n"
+"#version 450 core\n"
 "layout(location = 0) out vec4 color;"
 "uniform sampler2D u_FontTexture;"
 "layout(location = 0) in vec4 e_Color;"
