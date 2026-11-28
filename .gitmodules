@@ -29,7 +29,6 @@
 	url = https://github.com/KamilMensik/Borek-msdf-atlas-gen.git
 [submodule "Borek/vendor/freetype"]
 	path = Borek/vendor/freetype
-	url = git@github.com:KamilMensik/Borek-freetype.git
 [submodule "Borek/vendor/octree"]
 	path = Borek/vendor/octree
 	url = https://github.com/attcs/Octree.git
