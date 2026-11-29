@@ -77,7 +77,21 @@ static MRB_FUNC(Get)
         mrb_value vals = MRB_GET_IV(node, "@_vals");
         if (mrb_nil_p(vals)) return MRB_NIL;
 
-        mrb_value res = mrb_hash_get(mrb, vals, mrb_symbol_value(mrb_get_mid(mrb)));
+        mrb_sym mid = mrb_get_mid(mrb);
+        mrb_value eid = MRB_GET_IV(node, "@entity_id");
+        if (!mrb_nil_p(eid)) {
+                Entity e(SCAST<uint32_t>(mrb_integer(eid)));
+                if (e.HasComponent<ValueComponent>()) {
+                        Value* value = e.GetComponent<ValueComponent>().Get(Symbol::FromRB(mid));
+                        if (value) {
+                                mrb_value res = ToRbValue(mrb, *value);
+                                mrb_hash_set(mrb, vals, mrb_symbol_value(mid), res);
+                                return res;
+                        }
+                }
+        }
+
+        mrb_value res = mrb_hash_get(mrb, vals, mrb_symbol_value(mid));
 
         if (mrb_nil_p(res)) {
                 mrb_raise(mrb, E_NOMETHOD_ERROR, "");
@@ -97,14 +111,71 @@ static MRB_FUNC(Set)
 
         mrb_value node = MRB_FUNCALL(self, "node");
         mrb_value hash = MRB_GET_IV(node, "@_vals");
-        mrb_value key = mrb_symbol_value(it->second);
+        mrb_sym key_sym = it->second;
+        mrb_value key = mrb_symbol_value(key_sym);
 
         if (!mrb_hash_key_p(mrb, hash, key)) {
                 mrb_raise(mrb, E_NOMETHOD_ERROR, "");
                 return MRB_NIL;
         }
 
-        mrb_hash_set(mrb, hash, key, MRB_ARG1);
+        mrb_value arg = MRB_ARG1;
+        mrb_value eid = MRB_GET_IV(node, "@entity_id");
+        if (!mrb_nil_p(eid)) {
+                Entity e(SCAST<uint32_t>(mrb_integer(eid)));
+                if (e.HasComponent<ValueComponent>()) {
+                        Value* value = e.GetComponent<ValueComponent>().Get(Symbol::FromRB(key_sym));
+                        if (value) {
+                                switch (value->type) {
+                                case ValueType_String:
+                                        if (mrb_string_p(arg))
+                                                value->str = Symbol(mrb_str_to_cstr(mrb, arg));
+                                        break;
+                                case ValueType_Bool:
+                                        value->boolean = mrb_bool(arg);
+                                        break;
+                                case ValueType_Int:
+                                        value->integer = mrb_integer(arg);
+                                        break;
+                                case ValueType_Number:
+                                        value->number = mrb_integer_p(arg) ? SCAST<double>(mrb_integer(arg))
+                                                                           : mrb_float(arg);
+                                        break;
+                                case ValueType_Color:
+                                        if (mrb_type(arg) == MRB_TT_ISTRUCT) {
+                                                auto* color = MRB_ISTRUCT_VAL(arg, glm::ivec4);
+                                                value->color = Color(SCAST<uint8_t>(color->x),
+                                                                     SCAST<uint8_t>(color->y),
+                                                                     SCAST<uint8_t>(color->z),
+                                                                     SCAST<uint8_t>(color->w));
+                                        }
+                                        break;
+                                case ValueType_Node: {
+                                        mrb_sym eid_sym = mrb_intern_lit(mrb, "@entity_id");
+                                        if (mrb_obj_iv_defined(mrb, mrb_obj_ptr(arg), eid_sym)) {
+                                                uint32_t id = SCAST<uint32_t>(mrb_integer(mrb_obj_iv_get(mrb, mrb_obj_ptr(arg), eid_sym)));
+                                                value->node.entity_id = id;
+                                                value->node.path = Entity(id).GetNameSym();
+                                        }
+                                        break;
+                                }
+                                case ValueType_Asset:
+                                        if (mrb_type(arg) == MRB_TT_DATA) {
+                                                uint32_t id = SCAST<uint32_t>(RCAST<uint64_t>(DATA_PTR(arg)));
+                                                if (value->asset.asset_id != UINT32_MAX)
+                                                        AssetManager::Decrement(value->asset.asset_id);
+                                                value->asset.path = Symbol(AssetManager::GetPath(id));
+                                                value->asset.asset_id = id;
+                                                AssetManager::Increment(id);
+                                        }
+                                        break;
+                                }
+                                value->modified = true;
+                        }
+                }
+        }
+
+        mrb_hash_set(mrb, hash, key, arg);
 
         return MRB_NIL;
 }

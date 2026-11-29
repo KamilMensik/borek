@@ -54,6 +54,8 @@ EventQueue::EventQueue()
 {
         m_Queue = &m_QueueA;
         m_Items = &m_ItemsA;
+        m_Cleared = false;
+        m_Handling = false;
 }
 
 EventQueue::~EventQueue()
@@ -71,6 +73,17 @@ EventQueue::~EventQueue()
 void
 EventQueue::Handle()
 {
+        if (m_Handling)
+                return;
+
+        struct HandlingGuard {
+                bool& handling;
+                ~HandlingGuard() { handling = false; }
+        } guard { m_Handling };
+
+        m_Handling = true;
+        m_Cleared = false;
+
         auto& queue = *m_Queue;
         auto& items = *m_Items;
         m_Queue = (m_Queue == &m_QueueA) ? &m_QueueB : &m_QueueA;
@@ -116,6 +129,7 @@ EventQueue::Clear()
 
         m_QueueA.clear();
         m_QueueB.clear();
+        m_Cleared = true;
 }
 
 uint32_t EventQueue::s_CurrentEventId = 0;

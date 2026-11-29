@@ -497,25 +497,13 @@ public:
         void
         RestoreEditorScene()
         {
-                if (m_PlaytestEditorScene) {
-                        auto path = m_PlaytestEditorScene->GetPath();
-                        BOREK_ENGINE_INFO("Restoring playtest scene: {}", path.string());
-
-                        // RuntimeChangeScene replaced the editor tab's scene with
-                        // a runtime scene; put the saved editor scene back there
-                        // and uninitialize whatever scene is currently active.
-                        Application::SetScene(m_PlaytestEditorScene);
-                        SceneTabBar::RuntimeChangeScene(m_PlaytestEditorScene);
-                        Project::InstanceM()->last_scene_opened_path =
-                                path.string()[0] == '#' ? "" : path;
-                        return;
-                }
-
                 auto path = m_PlaytestEditorScenePath.empty()
                                     ? Project::Instance().last_scene_opened_path
                                     : m_PlaytestEditorScenePath;
                 BOREK_ENGINE_INFO("Restoring playtest scene: {}", path.string());
                 SceneTabBar::ChangeScene(path, true);
+                Project::InstanceM()->last_scene_opened_path =
+                        path.string()[0] == '#' ? "" : path;
         }
 
         void OnUpdate(float delta) override
@@ -524,6 +512,7 @@ public:
                         m_EditorLayer->OnGameEnded();
                         Application::ClearEvents();
                         RestoreEditorScene();
+                        m_PlaytestEditorScene = SceneTabBar::GetCurrentScene();
                         Application::ClearEvents();
                         m_EditorLayer->OnGameStarted();
                         m_Started = true;
@@ -742,6 +731,8 @@ public:
                 } else {
                         Application::ChangeSceneFunc(path);
                         SceneTabBar::RuntimeChangeScene(m_CurrentScene);
+
+                        m_PlaytestEditorScene = nullptr;
                 }
         }
 
@@ -755,6 +746,7 @@ public:
         HandleRubyException(const RubyException&) override
         {
                 mrb_state* mrb = m_RubyEngine->GetRubyVM();
+                const std::string error = get_mrb_exc_text();
                 RBModules::ChangesExporter::Reset(mrb);
                 m_EditorLayer->OnGameEnded();
                 Application::ClearEvents();
@@ -764,7 +756,7 @@ public:
                 m_PlaytestEditorScene = nullptr;
                 m_PlaytestEditorScenePath.clear();
                 EditorState::game_state = GameState::kStopped;
-                BOREK_ENGINE_ERROR("{}", get_mrb_exc_text());
+                BOREK_ENGINE_ERROR("{}", error);
                 Notifications::Add(Notification()
                         .Type(NotificationType_Error)
                         .Text("Error happened during execution, stopping game. "

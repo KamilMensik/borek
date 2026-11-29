@@ -41,8 +41,8 @@ Value::Value(const Symbol& name, ValueType_ type)
                 node.entity_id = UINT32_MAX;
                 break;
         case ValueType_Asset:
-                std::construct_at(&node.path);
-                node.entity_id = UINT32_MAX;
+                std::construct_at(&asset.path);
+                asset.asset_id = UINT32_MAX;
                 break;
         }
 }

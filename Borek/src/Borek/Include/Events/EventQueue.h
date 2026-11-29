@@ -72,6 +72,7 @@ private:
         std::vector<std::pair<uint32_t, uint32_t>> m_QueueB;
         std::vector<std::pair<uint32_t, uint32_t>>* m_Queue;
         bool m_Cleared;
+        bool m_Handling;
 
         static uint32_t s_CurrentEventId;
 

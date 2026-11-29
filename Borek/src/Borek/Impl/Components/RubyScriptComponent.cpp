@@ -25,6 +25,11 @@ bool RubyScriptComponent::Initialize(Entity e)
         }
 
         mrb_state* mrb = Application::GetRubyEngine().GetRubyVM();
+        if (ruby_instance) {
+                mrb_gc_unregister(mrb, { ruby_instance });
+                ruby_instance = 0;
+        }
+
         mrb_value entity_id = mrb_fixnum_value(e.GetId());
         mrb_value instance = mrb_class_new_instance(mrb, 0, nullptr, RCAST<RClass*>(script.Convert().ruby_class));
         if (mrb->exc)
@@ -37,6 +42,7 @@ bool RubyScriptComponent::Initialize(Entity e)
                 throw RubyException(":(");
         
         ruby_instance = instance.w;
+        initialized = false;
         return true;
 }
 

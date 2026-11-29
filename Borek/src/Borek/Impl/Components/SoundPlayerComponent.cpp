@@ -11,6 +11,20 @@
 
 namespace Borek {
 
+namespace {
+
+void
+UninitSound(Uniq<ma_sound>& sound)
+{
+        if (!sound)
+                return;
+
+        ma_sound_uninit(sound.get());
+        sound.reset();
+}
+
+}
+
 SoundPlayerComponent::SoundPlayerComponent()
 {
         on_finished = NewAUniq<MsgConnection>();
@@ -18,23 +32,17 @@ SoundPlayerComponent::SoundPlayerComponent()
 
 SoundPlayerComponent::~SoundPlayerComponent()
 {
-        if (!asset.IsValid())
-                return;
-
         if (flags.HasFlags(SoundPlayerFlags_Playing))
                 Stop();
 
-        if (sound)
-                ma_sound_uninit(sound.get());
+        UninitSound(sound);
 }
+
 SoundPlayerComponent::SoundPlayerComponent(const SoundPlayerComponent& other)
 {
         flags = other.flags;
+        flags.SetFlags(SoundPlayerFlags_Playing, false);
         asset = other.asset;
-        if (other.sound) {
-                sound = NewUniq<ma_sound>();
-                *sound = *other.sound;
-        }
         on_finished = NewAUniq<MsgConnection>();
         *on_finished = *other.on_finished;
 }
@@ -45,16 +53,18 @@ SoundPlayerComponent::SoundPlayerComponent(SoundPlayerComponent&& other)
         asset = std::move(other.asset);
         sound = std::move(other.sound);
         on_finished = std::move(other.on_finished);
+        other.flags.SetFlags(SoundPlayerFlags_Playing, false);
 }
 
 SoundPlayerComponent&
 SoundPlayerComponent::operator =(const SoundPlayerComponent& other)
 {
+        if (this == &other)
+                return *this;
+
+        UninitSound(sound);
         flags = other.flags;
-        if (other.sound) {
-                sound = NewUniq<ma_sound>();
-                *sound = *other.sound;
-        }
+        flags.SetFlags(SoundPlayerFlags_Playing, false);
         asset = other.asset;
         on_finished = NewAUniq<MsgConnection>();
         *on_finished = *other.on_finished;
@@ -64,36 +74,39 @@ SoundPlayerComponent::operator =(const SoundPlayerComponent& other)
 SoundPlayerComponent&
 SoundPlayerComponent::operator =(SoundPlayerComponent&& other)
 {
+        if (this == &other)
+                return *this;
+
+        UninitSound(sound);
         flags = other.flags;
         sound = std::move(other.sound);
         asset = std::move(other.asset);
         on_finished = std::move(other.on_finished);
+        other.flags.SetFlags(SoundPlayerFlags_Playing, false);
         return *this;
 }
 
 void
 SoundPlayerComponent::Play()
 {
-        if (!asset.IsValid())
+        if (!asset.IsValid() || !SoundEngine::IsInitialized())
                 return;
 
         if (!sound) {
                 std::string path = asset->ResolveFilePath().string();
                 sound = NewUniq<ma_sound>();
 
-                ma_result result = ma_sound_init_from_file(&SoundEngine::Get(),
-                                                           path.c_str(),
-                                                           asset->GetMaFlags(),
-                                                           NULL, NULL, sound.get());
+                ma_result result = SoundEngine::CreateSound(asset->filepath,
+                                                            path,
+                                                            asset->GetMaFlags(),
+                                                            asset->volume,
+                                                            sound.get());
                 if (result != MA_SUCCESS) {
                         BOREK_ENGINE_ERROR("Failed to load sound '{}' from '{}' (miniaudio error {})",
                                            asset->filepath, path, (int)result);
                         sound.reset();
                         return;
                 }
-
-                ma_sound_set_volume(sound.get(), asset->volume);
-                BOREK_ENGINE_INFO("Loaded sound '{}' from '{}'", asset->filepath, path);
         }
 
         ma_result result = ma_sound_seek_to_second(sound.get(), 0.0f);
@@ -127,10 +140,7 @@ void
 SoundPlayerComponent::Switch(const Asset<SoundAsset> asset)
 {
         Stop();
-        if (sound) {
-                ma_sound_uninit(sound.get());
-                sound.reset();
-        }
+        UninitSound(sound);
         this->asset = asset;
 }
 

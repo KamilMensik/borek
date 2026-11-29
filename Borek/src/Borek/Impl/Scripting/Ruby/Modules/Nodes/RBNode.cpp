@@ -151,13 +151,13 @@ static MRB_FUNC(SetParent)
         mrb_value eid = MRB_GET_IV(self, "@entity_id");
         Entity e(mrb_integer(eid));
         mrb_value parent = MRB_GET_IV(self, "@parent");
-        mrb_value parent_children = Children(mrb, parent);
+        mrb_value parent_children = MRB_GET_IV(parent, "@children");
         mrb_value new_parent = MRB_FUNCALL(MRB_ARG1, "node");
         Entity npe = mrb_integer(MRB_GET_IV(new_parent, "@entity_id"));
 
         mrb_hash_delete_key(mrb, parent_children, eid);
         MRB_SET_IV(self, "@parent", new_parent);
-        mrb_hash_set(mrb, Children(mrb, new_parent), eid, self);
+        mrb_hash_set(mrb, MRB_GET_IV(new_parent, "@children"), eid, self);
         Application::GetScene()->GetTree().EntityAppendChild(e, npe);
         return MRB_NIL;
 }
